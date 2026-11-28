@@ -1,0 +1,943 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>ETH 的价值与价格——大型调研项目优化方案</title><style>body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;color:#202832;background:#fff;max-width:1000px;margin:40px auto;padding:0 24px}h1{font-size:2em;line-height:1.35}h2{border-bottom:1px solid #dbe1e8;padding-bottom:.4em;margin-top:2em}h3{margin-top:1.6em}table{border-collapse:collapse;width:100%;font-size:.94em;display:block;overflow-x:auto}td,th{border:1px solid #dbe1e8;padding:9px 12px;text-align:left;vertical-align:top}th{background:#f1f5f9}blockquote{border-left:3px solid #64748b;margin-left:0;padding-left:18px;color:#475569}pre{background:#f1f5f9;padding:16px;overflow:auto;border-radius:6px}code{font-family:monospace}hr{border:0;border-top:1px solid #dbe1e8}a{color:#176484}@media print{body{margin:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style></head><body><h1>ETH 的价值与价格——大型调研项目优化方案</h1>
+<blockquote>
+<p>ZK Labs Research · 始于零点，归于真知</p>
+</blockquote>
+<p>英文名称：The Value and Price of Ethereum<br />
+项目代号：ETH-VP-01（建议）<br />
+版本：v1.0 Approved（2026-11-29 Ivan 批准为基线）<br />
+日期：2026-11-29<br />
+性质：旗舰基础性研究；已立项，Phase 1 进行中<br />
+周期：12 周＋长期观察</p>
+<h2>一、项目定位与原方案优化</h2>
+<p>本项目不应仅是一份 ETH 基本面报告，而应成为 ZK Labs Research 关于 ETH 的长期基础性研究工程。继承已有价值捕获、八段传导、SoV、机构化和期权研究，建立价值来源、价格形成及双向反馈的理论与实证框架。</p>
+<p>原草案的三账本、传导断点、情景估值、证据纪律和阶段门控值得保留，但需要以下升级：</p>
+<table>
+<thead>
+<tr>
+  <th>原方案</th>
+  <th>优化方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协议现金流为中心</td>
+  <td>多维价值体系，区分网络价值与资产价值</td>
+</tr>
+<tr>
+  <td>网络使用需求</td>
+  <td>独立研究 ETH 资产需求函数及有效供给</td>
+</tr>
+<tr>
+  <td>资金流账本</td>
+  <td>增加市场微观结构、价格发现与因果检验</td>
+</tr>
+<tr>
+  <td>货币叙事证伪</td>
+  <td>完整研究货币价值、CROPS 与 SoV</td>
+</tr>
+<tr>
+  <td>预设价值与价格存在缺口</td>
+  <td>先验证缺口是否存在及是否可测</td>
+</tr>
+<tr>
+  <td>单向传导</td>
+  <td>增加时滞、反馈回路与反身性</td>
+</tr>
+<tr>
+  <td>估值边界</td>
+  <td>多模型交叉检验与反向估值</td>
+</tr>
+<tr>
+  <td>报告交付</td>
+  <td>报告、账本、模型与长期监测并行</td>
+</tr>
+</tbody>
+</table>
+<p>不能预设市场错了，再寻找证明市场错了的证据。价格下跌可能是错误定价，也可能是合理重估。研究不预设多空，不维护既有叙事，不以目标价格为必要条件。</p>
+<h2>二、研究目标</h2>
+<p><strong>终极问题：ETH 为什么有价值，市场又如何为这种价值定价？</strong></p>
+<table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Q1</td>
+  <td>ETH 究竟是什么类型的资产？</td>
+</tr>
+<tr>
+  <td>Q2</td>
+  <td>价值从哪里来，哪些属于网络，哪些属于 ETH？</td>
+</tr>
+<tr>
+  <td>Q3</td>
+  <td>价值能否量化，计量边界在哪里？</td>
+</tr>
+<tr>
+  <td>Q4</td>
+  <td>市场价格由哪些力量决定？</td>
+</tr>
+<tr>
+  <td>Q5</td>
+  <td>价值如何传导至价格，价格如何反过来影响价值？</td>
+</tr>
+<tr>
+  <td>Q6</td>
+  <td>不同未来发展路径下，价值与价格如何演化？</td>
+</tr>
+</tbody>
+</table>
+<p>允许四种研究结果：低估、合理定价、高估、无法可靠判定。最后一种同样是有效成果。</p>
+<h2>三、总体架构：三大系统、五本账、双向传导</h2>
+<pre><code class="language-mermaid">flowchart TD
+ A[System A：价值生成] &lt;--&gt; B[System B：价值传导]
+ B &lt;--&gt; C[System C：市场定价]
+ C --&gt; A
+ B --&gt; D[实证检验与多模型估值]
+ C --&gt; D
+ A --&gt; D
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>账本</th>
+  <th>对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ledger 01</td>
+  <td>协议经济与价值分配</td>
+</tr>
+<tr>
+  <td>Ledger 02</td>
+  <td>ETH 资产需求与有效供给</td>
+</tr>
+<tr>
+  <td>Ledger 03</td>
+  <td>货币属性与价值存储</td>
+</tr>
+<tr>
+  <td>Ledger 04</td>
+  <td>资金流与持仓结构</td>
+</tr>
+<tr>
+  <td>Ledger 05</td>
+  <td>市场定价与衍生品</td>
+</tr>
+</tbody>
+</table>
+<p>原八段传导框架保留为历史基线，不覆盖原件；新增分支及反馈机制。</p>
+<h2>四、System A：价值生成</h2>
+<h3>4.1 资产属性</h3>
+<p>ETH 兼具生产性资产（质押）、货币资产、资源支付资产、抵押品、安全资产及储备资产属性。研究各属性的实际作用、变化趋势及未兑现预期；属性存在重叠，不得分别估值后直接相加。</p>
+<h3>4.2 五维价值框架</h3>
+<table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>来源</th>
+  <th>指标</th>
+  <th>可计量程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>经济价值</td>
+  <td>手续费、销毁、外部质押收入</td>
+  <td>费用、净发行、实际质押收益</td>
+  <td>较高</td>
+</tr>
+<tr>
+  <td>使用价值</td>
+  <td>Gas、结算、抵押</td>
+  <td>使用余额、周转率、抵押规模</td>
+  <td>中高</td>
+</tr>
+<tr>
+  <td>货币价值</td>
+  <td>稀缺性、可信中立、流动性</td>
+  <td>持有期限、储备、购买力</td>
+  <td>部分</td>
+</tr>
+<tr>
+  <td>制度价值</td>
+  <td>去中心化、CROPS、安全性</td>
+  <td>集中度、审查风险、治理依赖</td>
+  <td>难以货币化</td>
+</tr>
+<tr>
+  <td>期权价值</td>
+  <td>未来金融基础设施的发展机会</td>
+  <td>市场规模、采用概率、竞争份额</td>
+  <td>高度依赖假设</td>
+</tr>
+</tbody>
+</table>
+<p>此处期权价值指未来发展机会，不是交易所期权合约。</p>
+<h3>4.3 去中心化与 CROPS</h3>
+<table>
+<thead>
+<tr>
+  <th>属性</th>
+  <th>可观测代理指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>抗审查 Censorship Resistance</td>
+  <td>交易纳入延迟、审查事件、替代路径</td>
+</tr>
+<tr>
+  <td>抗捕获 Capture Resistance</td>
+  <td>质押集中度、客户端集中度、治理依赖</td>
+</tr>
+<tr>
+  <td>开源 Open Source</td>
+  <td>开发者留存、独立实现、基础设施可替换性</td>
+</tr>
+<tr>
+  <td>隐私 Privacy</td>
+  <td>隐私工具采用、使用成本、机构应用</td>
+</tr>
+<tr>
+  <td>安全 Security</td>
+  <td>罚没风险、安全事故、最终性、替代安全成本</td>
+</tr>
+</tbody>
+</table>
+<p>分别验证：CROPS 是否具有价值；用户是否愿意支付溢价；溢价是否由 ETH 持有人捕获。第一项成立不意味着后两项成立。代理指标不是货币估值。</p>
+<h3>4.4 ETH 与 BTC 的价值存储比较</h3>
+<table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>BTC</th>
+  <th>ETH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>定位</td>
+  <td>非主权稀缺资产</td>
+  <td>可编程经济原生资产</td>
+</tr>
+<tr>
+  <td>供给</td>
+  <td>固定上限与减半</td>
+  <td>动态发行与销毁</td>
+</tr>
+<tr>
+  <td>共识</td>
+  <td>PoW</td>
+  <td>PoS</td>
+</tr>
+<tr>
+  <td>原生收益</td>
+  <td>无持币协议收益</td>
+  <td>参与质押可获收益</td>
+</tr>
+<tr>
+  <td>抵押</td>
+  <td>依赖相应金融基础设施</td>
+  <td>原生可编程抵押场景</td>
+</tr>
+<tr>
+  <td>治理</td>
+  <td>相对保守</td>
+  <td>持续演进</td>
+</tr>
+<tr>
+  <td>叙事</td>
+  <td>相对单一</td>
+  <td>多元复杂</td>
+</tr>
+<tr>
+  <td>风险</td>
+  <td>安全预算、长期采用</td>
+  <td>捕获、治理、技术复杂性</td>
+</tr>
+</tbody>
+</table>
+<p>研究 ETH 的生产性、可编程性和制度价值能否补偿复杂性及货币政策不确定性。另设黄金、美元国债及其他公链参照组，不以证明 ETH 优于 BTC 为目标。</p>
+<h3>4.5 协议经济账本</h3>
+<p>保留 L1 费用、Blob、发行、销毁、质押、MEV 研究；按应用、L2、L1、验证者、持币者及服务商分别核算收入、支出和供给效应。</p>
+<ul>
+<li>网络总费用不等于持币者收入；L2 用户付费不等于 L1 捕获价值。</li>
+<li>质押收益不等于外部经济收入；发行是供给变化，须核算非质押者相对份额稀释。</li>
+<li>销毁不等于现金分红；链上资产规模不等于 ETH 需求。</li>
+<li>分别计算质押者收益、外部费用、运营成本与净供给效应。</li>
+<li>继承 v2.3.1 的循环估值警示：若 S·P = B·P/r，则 S = B/r，不能由此推出 P。</li>
+</ul>
+<h2>五、System B：价值传导</h2>
+<h3>5.1 ETH 资产需求函数</h3>
+<p>网络需求不等于资产需求。研究用户为何持有 ETH、持有多少及多久，而非将结算金额直接等同于 ETH 买盘。</p>
+<table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>驱动</th>
+  <th>研究重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>交易性</td>
+  <td>Gas、结算</td>
+  <td>余额、周转率</td>
+</tr>
+<tr>
+  <td>安全性</td>
+  <td>质押</td>
+  <td>持仓结构、可交易供给</td>
+</tr>
+<tr>
+  <td>抵押品</td>
+  <td>借贷与金融协议</td>
+  <td>余额、替代性、杠杆</td>
+</tr>
+<tr>
+  <td>储备性</td>
+  <td>ETF、财库、长期投资者</td>
+  <td>持有期限、持续性</td>
+</tr>
+<tr>
+  <td>投机性</td>
+  <td>趋势、杠杆与预期</td>
+  <td>边际定价、反转风险</td>
+</tr>
+</tbody>
+</table>
+<p>对各类需求研究规模、价格弹性、持有期限、替代性及增长趋势；去除重复统计。</p>
+<h3>5.2 有效供给</h3>
+<p>研究总供给、原生质押与 LST、机构持仓、DeFi 抵押及再质押、交易所库存、持币年龄及不同价格下的边际出售意愿。不能简单从总供给扣除各类锁定余额，因为类别可能重叠且 LST 具有流动性。有效供给应明确时间尺度和估计误差。</p>
+<h3>5.3 双向传导</h3>
+<p>价值创造 → 价值捕获 → 资产需求 → 预期形成 → 资金配置 → 边际定价。</p>
+<p>价格又可能改变安全预算、抵押能力、融资条件和网络采用，形成正负反馈。价格上涨不必然提高真实抗攻击能力；抵押品升值可能增加杠杆和清算风险。以上均为待检验机制。</p>
+<h3>5.4 十项竞争性假说</h3>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>假说</th>
+  <th>竞争解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>H01</td>
+  <td>网络活动增长推动 ETH 升值</td>
+  <td>单位收入下降</td>
+</tr>
+<tr>
+  <td>H02</td>
+  <td>L2 扩张最终利好 ETH</td>
+  <td>L2 长期截留价值</td>
+</tr>
+<tr>
+  <td>H03</td>
+  <td>销毁与稀缺性驱动价格</td>
+  <td>需求变化更重要</td>
+</tr>
+<tr>
+  <td>H04</td>
+  <td>质押减少卖压</td>
+  <td>LST 和退出保留流动性</td>
+</tr>
+<tr>
+  <td>H05</td>
+  <td>RWA、稳定币推动 ETH 需求</td>
+  <td>用户无须大量持币</td>
+</tr>
+<tr>
+  <td>H06</td>
+  <td>CROPS 形成货币溢价</td>
+  <td>用户更关注成本便利</td>
+</tr>
+<tr>
+  <td>H07</td>
+  <td>ETF 流入推动价格</td>
+  <td>价格反向吸引流入</td>
+</tr>
+<tr>
+  <td>H08</td>
+  <td>财库公司创造长期购买力</td>
+  <td>融资收缩形成反向循环</td>
+</tr>
+<tr>
+  <td>H09</td>
+  <td>ETH 长期走向独立定价</td>
+  <td>BTC 与宏观仍主导</td>
+</tr>
+<tr>
+  <td>H10</td>
+  <td>协议交付体现于资产价格</td>
+  <td>技术进步未形成资产需求</td>
+</tr>
+</tbody>
+</table>
+<p>每项假说须预先注册样本、验证方法、支持与反方证据、失效条件、证据等级。不得事后修改标准以迎合结果。</p>
+<h2>六、System C：市场定价</h2>
+<h3>6.1 时间尺度</h3>
+<table>
+<thead>
+<tr>
+  <th>尺度</th>
+  <th>候选驱动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>日内至数周</td>
+  <td>订单流、杠杆、清算、期权对冲、事件</td>
+</tr>
+<tr>
+  <td>数月至一年</td>
+  <td>ETF、财库融资、宏观、叙事、配置</td>
+</tr>
+<tr>
+  <td>数年及以上</td>
+  <td>资产需求、货币溢价、捕获能力、竞争及制度可信度</td>
+</tr>
+</tbody>
+</table>
+<p>上述为初始分类，不是已验证的因子权重。</p>
+<h3>6.2 资金流与持仓</h3>
+<p>ETF：申赎、净流量、持仓及持续性；财库：mNAV、融资、债务、稀释和购买能力；机构：配置、套利、套保；加密原生：BTC/ETH 轮动与稳定币购买力；散户：交易及持有行为；衍生品：基差套利、杠杆和清算；协议相关供给：验证者收入处置、基金会及金库支出。</p>
+<p>不同类型持仓变化不得直接相加，资金流不必然等于方向性买盘。</p>
+<h3>6.3 微观结构与期权</h3>
+<table>
+<thead>
+<tr>
+  <th>市场</th>
+  <th>指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>现货</td>
+  <td>深度、价差、主动成交方向</td>
+</tr>
+<tr>
+  <td>永续</td>
+  <td>Funding、OI、清算</td>
+</tr>
+<tr>
+  <td>交割</td>
+  <td>基差、期限结构</td>
+</tr>
+<tr>
+  <td>期权</td>
+  <td>IV、Skew、Term Structure、Gamma 暴露估计</td>
+</tr>
+<tr>
+  <td>跨市场</td>
+  <td>套利价差、价格发现、领先滞后</td>
+</tr>
+</tbody>
+</table>
+<p>2号继续负责 Deribit 和波动率曲面研究。风险中性概率不是实际发生概率，OI 不足以识别做市商净 Gamma 方向。</p>
+<h3>6.4 相对定价与实证</h3>
+<p>并行研究 ETH/USD 与 ETH/BTC，后者并非纯粹 ETH 基本面指标。候选因子：BTC、纳斯达克、美元、实际利率、VIX、ETF 流量、财库净购买、资金费率、费用及供给变化。</p>
+<p>历史分段：2015—2016 早期网络；2017—2018 ICO；2019—2020 DeFi；2021 DeFi/NFT/EIP-1559；2022 Merge；2023—2024 质押、L2、Dencun；2025—2026 机构化与价值重估。分段仅为研究设计。</p>
+<p>采用滚动相关、因子回归、事件研究、结构断点、样本外检验及分市场状态分析。以 BTC Beta 为简单基准，新增因子必须提供额外解释能力；控制反向因果、共同驱动、数据泄漏和过拟合。</p>
+<h2>七、多模型估值体系</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>模型</th>
+  <th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>M01</td>
+  <td>外部经济收益与供给效应</td>
+  <td>无标准股权索取权</td>
+</tr>
+<tr>
+  <td>M02</td>
+  <td>质押实际收益与风险溢价</td>
+  <td>增发并非外部收入</td>
+</tr>
+<tr>
+  <td>M03</td>
+  <td>货币需求与储备</td>
+  <td>需求函数难识别</td>
+</tr>
+<tr>
+  <td>M04</td>
+  <td>抵押品需求与替代性</td>
+  <td>循环杠杆、内生性</td>
+</tr>
+<tr>
+  <td>M05</td>
+  <td>相对估值</td>
+  <td>可比资产属性不同</td>
+</tr>
+<tr>
+  <td>M06</td>
+  <td>安全经济</td>
+  <td>不能直接推出价格下限</td>
+</tr>
+<tr>
+  <td>M07</td>
+  <td>概率情景</td>
+  <td>长期假设敏感</td>
+</tr>
+<tr>
+  <td>M08</td>
+  <td>反向估值</td>
+  <td>无法唯一识别市场预期</td>
+</tr>
+</tbody>
+</table>
+<p>重点研究 M08：在明确模型及假设下，当前价格需要怎样的资产需求或经济收益才能解释？不能独立计量的项目只给边界，不强行赋值，不将模型结果直接相加。</p>
+<p>算术示例（非实时数据、非合理价格）：假设供给 1.22 亿 ETH、价格 1,660 美元，则市值 2,025.2 亿美元；假设货币溢价占 50%，其对应 1,012.6 亿美元，剩余同额待解释。这只是人为分配，不是货币溢价实测，也不证明剩余部分属于经济价值。</p>
+<h2>八、四种发展情景</h2>
+<table>
+<thead>
+<tr>
+  <th>情景</th>
+  <th>网络发展</th>
+  <th>资产价值捕获</th>
+  <th>逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A 双重成功</td>
+  <td>高</td>
+  <td>高</td>
+  <td>网络与资产共同受益</td>
+</tr>
+<tr>
+  <td>B 公共基础设施</td>
+  <td>高</td>
+  <td>低</td>
+  <td>生态繁荣但应用、L2 等捕获主要价值</td>
+</tr>
+<tr>
+  <td>C 货币溢价主导</td>
+  <td>相对低</td>
+  <td>高</td>
+  <td>储备需求仍强</td>
+</tr>
+<tr>
+  <td>D 双重弱化</td>
+  <td>低</td>
+  <td>低</td>
+  <td>竞争力与资产需求同时承压</td>
+</tr>
+</tbody>
+</table>
+<p>情景 B 是重点：以太坊成功是否必然意味着 ETH 成功？不预设情景概率，允许 UNKNOWN；完成数据与假说检验后再赋予条件性区间。</p>
+<h2>九、十二个工作包</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>工作包</th>
+  <th>交付</th>
+  <th>建议主责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>WP00</td>
+  <td>方法与定义</td>
+  <td>术语、边界、假说注册</td>
+  <td>Ivan</td>
+</tr>
+<tr>
+  <td>WP01</td>
+  <td>资产属性</td>
+  <td>多维价值框架</td>
+  <td>Ivan＋foggie</td>
+</tr>
+<tr>
+  <td>WP02</td>
+  <td>协议经济</td>
+  <td>分配账本</td>
+  <td>foggie＋2号</td>
+</tr>
+<tr>
+  <td>WP03</td>
+  <td>需求与供给</td>
+  <td>需求及有效供给模型</td>
+  <td>foggie＋2号</td>
+</tr>
+<tr>
+  <td>WP04</td>
+  <td>CROPS 与 SoV</td>
+  <td>制度及货币价值报告</td>
+  <td>Ivan＋foggie</td>
+</tr>
+<tr>
+  <td>WP05</td>
+  <td>竞争格局</td>
+  <td>BTC、黄金、公链比较</td>
+  <td>foggie</td>
+</tr>
+<tr>
+  <td>WP06</td>
+  <td>机构化</td>
+  <td>ETF、财库账本</td>
+  <td>foggie</td>
+</tr>
+<tr>
+  <td>WP07</td>
+  <td>微观结构</td>
+  <td>价格发现与流动性</td>
+  <td>2号</td>
+</tr>
+<tr>
+  <td>WP08</td>
+  <td>期权</td>
+  <td>IV、Skew、风险定价</td>
+  <td>2号</td>
+</tr>
+<tr>
+  <td>WP09</td>
+  <td>历史计量</td>
+  <td>因子、事件研究、回测</td>
+  <td>2号＋foggie</td>
+</tr>
+<tr>
+  <td>WP10</td>
+  <td>传导与估值</td>
+  <td>模型、情景矩阵</td>
+  <td>Ivan＋foggie＋2号</td>
+</tr>
+<tr>
+  <td>WP11</td>
+  <td>红队与总装</td>
+  <td>反方报告、审计、旗舰</td>
+  <td>交叉审查，Ivan 终审</td>
+</tr>
+</tbody>
+</table>
+<p>不调动3号、Gale、Rainie，不改变 Trading OS 生产架构。研究主笔不得作为自身成果的唯一终审人；不能独立复核的事项明确披露。</p>
+<h2>十、历史成果收编</h2>
+<table>
+<thead>
+<tr>
+  <th>成果</th>
+  <th>对应 WP</th>
+  <th>原则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ETH 价值捕获 v2.3.1</td>
+  <td>02、04、10</td>
+  <td>历史基线</td>
+</tr>
+<tr>
+  <td>八段传导与七项假说</td>
+  <td>10</td>
+  <td>保留原件，新增反馈</td>
+</tr>
+<tr>
+  <td>杀死超声波货币</td>
+  <td>04</td>
+  <td>独立专题</td>
+</tr>
+<tr>
+  <td>容量与需求</td>
+  <td>02、03</td>
+  <td>待检验假说</td>
+</tr>
+<tr>
+  <td>The Blob Ledger</td>
+  <td>02</td>
+  <td>持续账本</td>
+</tr>
+<tr>
+  <td>三线交货解析</td>
+  <td>01、05</td>
+  <td>技术生态证据</td>
+</tr>
+<tr>
+  <td>EI vs etherealize v2.0</td>
+  <td>05、06</td>
+  <td>机构采用</td>
+</tr>
+<tr>
+  <td>股票代币化及 OKXICE</td>
+  <td>03、06</td>
+  <td>RWA 需求传导</td>
+</tr>
+<tr>
+  <td>ETH Trading OS 数据</td>
+  <td>07、08、09</td>
+  <td>仅复用研究能力</td>
+</tr>
+</tbody>
+</table>
+<p>既有成果是证据输入而非不可推翻的结论；新证据可触发公开修正，保留版本记录。</p>
+<h2>十一、数据工程与证据治理</h2>
+<p>每个核心指标的数据字典：</p>
+<pre><code class="language-yaml">metric_id:
+metric_name:
+definition:
+unit:
+source:
+source_url:
+observation_time_utc:
+retrieval_time_utc:
+sample_window:
+calculation_method:
+evidence_level:
+limitations:
+owner:
+version:
+</code></pre>
+<p>证据分层：A 可复现原始数据（节点、Deribit API）；B 官方披露及协议文件（EIP、SEC、发行人）；C 可追溯分析平台（growthepie、L2Beat、Farside、Dune）；D 二手分析；E 未核实信息。沿用 FACT / INFERENCE / ASSUMPTION / DISPUTED / UNKNOWN 标签，证据等级与结论性质分离。</p>
+<p>双截点：T0 冻结研究基线与假说；T1 发布前更新关键数据并复核。新证据推翻结论时重新打开质量门，不得仅以补勘掩盖失效正文。缺数据标 UNKNOWN，异口径不直接相加。</p>
+<h2>十二、长期监测 EVPM</h2>
+<p>首期不超过20项指标，优先复用 Research OS、Obsidian 和既有数据能力，不新增复杂生产系统。</p>
+<table>
+<thead>
+<tr>
+  <th>类别</th>
+  <th>五项指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协议经济</td>
+  <td>L1 外部费用、Blob 利用率、净发行率、质押实际收益、L2 结算成本占比</td>
+</tr>
+<tr>
+  <td>资产需求与货币价值</td>
+  <td>有效活跃质押余额、去重抵押规模、长期持有余额、质押集中度、审查与最终性</td>
+</tr>
+<tr>
+  <td>机构资金</td>
+  <td>ETF 净流量、持仓占比、财库净购买、mNAV、交易所余额</td>
+</tr>
+<tr>
+  <td>市场定价</td>
+  <td>ETH/BTC、现货深度、Funding、30D ATM IV、25Δ Risk Reversal</td>
+</tr>
+</tbody>
+</table>
+<p>各指标关联至少一项假说；价格每日，资金按披露周期，协议每周或每月，制度价值每季度及重大事件触发。尚未接入实时数据。</p>
+<h2>十三、旗舰报告目录（七篇二十八章）</h2>
+<h3>第一篇：认识 ETH</h3>
+<ol>
+<li>研究动机与方法论</li>
+<li>ETH 究竟是什么资产</li>
+<li>以太坊的价值创造与价值归属</li>
+<li>ETH 的五维价值框架</li>
+</ol>
+<h3>第二篇：价值的来源</h3>
+<ol start="5">
+<li>协议经济与真实收入</li>
+<li>L2 扩容与价值捕获</li>
+<li>ETH 的资产需求函数</li>
+<li>供给、质押与稀缺性</li>
+<li>稳定币、RWA 与全球金融结算</li>
+</ol>
+<h3>第三篇：货币价值</h3>
+<ol start="10">
+<li>超声波货币的证伪与边界</li>
+<li>去中心化与 CROPS</li>
+<li>价值存储与货币溢价</li>
+<li>ETH、BTC 与黄金</li>
+</ol>
+<h3>第四篇：价格的形成</h3>
+<ol start="14">
+<li>ETH 历史定价机制</li>
+<li>宏观流动性与风险偏好</li>
+<li>ETF、财库公司与机构资金</li>
+<li>市场微观结构与价格发现</li>
+<li>期权市场与未来预期</li>
+<li>ETH/BTC 相对定价</li>
+</ol>
+<h3>第五篇：价值与价格之间</h3>
+<ol start="20">
+<li>八段传导机制重新检验</li>
+<li>断点、时滞与反身性</li>
+<li>竞争性假说与实证检验</li>
+</ol>
+<h3>第六篇：如何估值</h3>
+<ol start="23">
+<li>估值方法边界</li>
+<li>多模型与反向估值</li>
+<li>四种未来情景</li>
+</ol>
+<h3>第七篇：研究结论</h3>
+<ol start="26">
+<li>已知</li>
+<li>未知</li>
+<li>长期监测与证伪条件</li>
+</ol>
+<p>附录：数据字典、证据注册表、估值假设、模型说明、反方审计、参考文献及版本记录。</p>
+<h2>十四、交付物：综合方案 D</h2>
+<p>一个旗舰项目、七篇研究报告、五本数据账本、一套模型、一套长期监测体系。</p>
+<table>
+<thead>
+<tr>
+  <th>交付</th>
+  <th>形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>项目框架</td>
+  <td>内部 Markdown</td>
+</tr>
+<tr>
+  <td>七篇专题报告</td>
+  <td>主站 HTML</td>
+</tr>
+<tr>
+  <td>五本数据账本</td>
+  <td>CSV / Markdown</td>
+</tr>
+<tr>
+  <td>估值模型集</td>
+  <td>Python / Notebook</td>
+</tr>
+<tr>
+  <td>假说及证据注册表</td>
+  <td>Markdown / CSV</td>
+</tr>
+<tr>
+  <td>红队审计</td>
+  <td>内部报告</td>
+</tr>
+<tr>
+  <td>旗舰总报告</td>
+  <td>主站 HTML</td>
+</tr>
+<tr>
+  <td>大众科普</td>
+  <td>X Articles</td>
+</tr>
+<tr>
+  <td>EVPM</td>
+  <td>Research OS</td>
+</tr>
+</tbody>
+</table>
+<p>先账本、后专题、再旗舰。已通过质量门的专题可陆续发表，内部使用统一术语、数据、假说、模型和版本。</p>
+<h2>十五、排期与阶段门控</h2>
+<table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>周次</th>
+  <th>退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Phase 0 立项</td>
+  <td>1</td>
+  <td>框架、定义、边界冻结</td>
+</tr>
+<tr>
+  <td>Phase 1 数据</td>
+  <td>2—3</td>
+  <td>五账本初版、统一口径</td>
+</tr>
+<tr>
+  <td>Phase 2 专题</td>
+  <td>3—7</td>
+  <td>价值、价格专题完成</td>
+</tr>
+<tr>
+  <td>Phase 3 实证</td>
+  <td>6—10</td>
+  <td>假说、模型、情景完成</td>
+</tr>
+<tr>
+  <td>Phase 4 审计</td>
+  <td>11</td>
+  <td>重大问题处置</td>
+</tr>
+<tr>
+  <td>Phase 5 发布</td>
+  <td>12</td>
+  <td>旗舰通过终审</td>
+</tr>
+<tr>
+  <td>Phase 6 Observation</td>
+  <td>发布后</td>
+  <td>持续监测、证伪与修订</td>
+</tr>
+</tbody>
+</table>
+<p>第6周可交阶段性成果。12周是规划基准而非强制发布期限，视数据可得性、人员容量及实证复杂度调整。</p>
+<h2>十六、质量门</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G0 定义门：术语明确且一致。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G1 证据门：承重数字可追溯、可复核。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G2 归属门：网络、协议、验证者、持币者利益区分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G3 因果门：相关、因果、反向因果、共同驱动区分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G4 模型门：无循环估值、重复计量、未来数据泄漏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G5 证伪门：明确竞争解释与失效条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G6 独立审计门：非主笔交叉审查。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>G7 发布门：更新截点、区分事实与推论、处置重大问题。</li>
+</ul>
+<p>保留原四问质量门作为文章发表标准。将“答不出来，就不发”改为：没有足够证据支持的结论不发，但经过严谨研究得出的未知，可以发表。</p>
+<h2>十七、原方案待决事项</h2>
+<table>
+<thead>
+<tr>
+  <th>事项</th>
+  <th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A/B/C 交付形式</td>
+  <td>综合方案 D</td>
+</tr>
+<tr>
+  <td>#2 容量已经给足、需求没跟上</td>
+  <td>改为竞争性假说</td>
+</tr>
+<tr>
+  <td>#4 杀死超声波货币</td>
+  <td>独立终审发表后纳入专题</td>
+</tr>
+<tr>
+  <td>底稿分工</td>
+  <td>Ivan 定思想与边界，foggie 工程化及证据清单</td>
+</tr>
+<tr>
+  <td>周期</td>
+  <td>6周阶段成果，12周完整工程</td>
+</tr>
+</tbody>
+</table>
+<h2>十八、立项边界与风险</h2>
+<p>本次为研究架构审查，不是对原草案截至 2026-11-29 的行情、升级安排及承重数字的外部事实核验，亦未重新运行历史模型。原方案的数值应进入 Phase 1 核验，不直接作为已验证事实使用。历史成果的收编建议基于已有研究背景，具体版本与可复现性仍须确认。</p>
+<p>主要风险：L2 收入成本不透明、财库成本基础及融资结构不完整、市场数据频率与历史可得性、叙事和监管变化、估值识别困难、团队容量不足。工作包、人员分工、代号和排期均为建议，尚待批准；本项目不直接生成交易指令，不改变生产系统。</p>
+<h2>十九、结语</h2>
+<p>ETH 既是去中心化经济体系的原生资产，也是安全资产、抵押品、资源支付工具与潜在储备货币。网络价值未必属于 ETH；属于 ETH 的价值未必可计量；可计量的价值未必决定当前价格；价格又会反过来改变价值。</p>
+<p>本项目必须逐层回答：</p>
+<ol>
+<li>价值在哪里产生？</li>
+<li>价值被谁捕获？</li>
+<li>价值如何转化为 ETH 需求？</li>
+<li>ETH 需求如何影响市场价格？</li>
+<li>市场价格又如何反过来改变价值？</li>
+</ol>
+<p>即使最终无法给出合理价格，只要将上述问题的已知、未知与验证边界研究清楚，就是有分量的成果。</p>
+<p><strong>我们不是要寻找一个价格答案，而是要建立一套理解价格的知识体系。</strong></p>
+<hr />
+<p>ZK Labs Research · 始于零点，归于真知</p>
+</body></html>
