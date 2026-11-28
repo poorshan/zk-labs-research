@@ -1,0 +1,347 @@
+---
+layout: default
+title: "两个「以太坊机构部门」：Ethereum Institutional 与 etherealize 的定位分野"
+description: "一个是非营利的「前门」，一个是营利的产品公司。两者都说自己是机构进入以太坊的入口，但做的事、拿的钱、与以太坊基金会的关系全然不同。"
+date: 2026-11-28 14:25:00 +0800
+categories: observation
+author: 南野东亦
+permalink: /observations/2026/11/28/ethereum-institutional-vs-etherealize.html
+version: "v2.0"
+tags: [以太坊, 机构, Ethereum Institutional, etherealize, 深度观察]
+data_cutoff: 2026-11-28
+---
+
+<style>
+:root{
+  --ink:#1d2530; --ink2:#46505e; --muted:#7a8494; --paper:#f3f1ec; --card:#fffefa;
+  --line:#e6e1d5; --line2:#d9d3c3; --navy:#14324e; --navy2:#0d2236;
+  --gold:#b8862b; --gold-bg:#faf4e4; --eth:#4f6fd8; --eth-bg:#eef1fd;
+  --fact:#177245; --calc:#17517e; --scenario:#a35b00; --interp:#6a4fa3; --unknown:#6d7684;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--gold),var(--eth))}
+.cover{background:
+  radial-gradient(900px 480px at 12% -10%,rgba(184,134,43,.28),transparent 60%),
+  radial-gradient(900px 520px at 88% -10%,rgba(79,111,216,.30),transparent 60%),
+  linear-gradient(160deg,var(--navy) 0%,var(--navy2) 78%);
+  color:#eef2f7;padding:64px 24px 54px}
+.cover-inner{max-width:1060px;margin:0 auto}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;color:#c9a44e;
+  border:1px solid rgba(201,164,78,.45);display:inline-block;padding:5px 12px;border-radius:999px}
+.cover h1{font-family:var(--serif);font-weight:800;font-size:clamp(34px,5.4vw,54px);
+  line-height:1.22;margin:26px 0 6px;color:#fff}
+.cover h1 .h1sub{font-size:.58em;font-weight:700;color:#dbe5f0}
+.lede{font-family:var(--serif);font-size:clamp(16px,2.2vw,20px);color:#b9c8da;margin:10px 0 30px}
+.cover-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px;
+  border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);
+  padding:18px 0;margin-bottom:30px}
+.cm-k{display:block;font-size:11px;letter-spacing:.18em;color:#8fa5bd;font-family:var(--mono)}
+.cm-v{display:block;font-size:14.5px;color:#eef2f7;margin-top:3px;line-height:1.55}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.kpi{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  border-top:3px solid var(--gold);border-radius:12px;padding:16px 18px 14px}
+.kpi.blue{border-top-color:var(--eth)}
+.kpi-k{font-size:12px;letter-spacing:.12em;color:#a9bccd;font-family:var(--mono)}
+.kpi-v{font-family:var(--serif);font-size:31px;font-weight:800;color:#fff;margin:4px 0 2px}
+.kpi-u{font-size:14px;color:#a9bccd;margin-left:6px;font-family:var(--sans);font-weight:400}
+.kpi-d{font-size:13px;color:#c3d0df;line-height:1.6}
+.cover-note{font-size:12.5px;color:#8fa5bd;margin:22px 0 0}
+.layout{max-width:1280px;margin:34px auto 70px;padding:0 20px;
+  display:grid;grid-template-columns:252px minmax(0,1fr);gap:28px;align-items:start}
+nav.toc{position:sticky;top:22px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:18px 18px 12px;max-height:calc(100vh - 44px);overflow:auto}
+nav.toc .toc-t{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:10px}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;font-size:13px;line-height:1.5;
+  padding:4px 8px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+nav.toc a.lv3{padding-left:22px;font-size:12.5px;color:var(--muted)}
+nav.toc a:hover{color:var(--navy);background:#f4f1e8}
+nav.toc a.active{color:var(--navy);border-left-color:var(--gold);background:var(--gold-bg);font-weight:600}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:52px 62px 60px;box-shadow:0 12px 34px rgba(29,37,48,.07)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--ink2);
+  background:#f7f4ec;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:30px}
+.legend-t{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.ev{font-family:var(--mono);font-size:.78em;font-weight:700;letter-spacing:.02em;
+  padding:1px 6px;border-radius:5px;white-space:nowrap;vertical-align:baseline}
+.ev-fact{color:var(--fact);background:#e7f4ec}
+.ev-calc{color:var(--calc);background:#e8f0f8}
+.ev-scenario{color:var(--scenario);background:#fdf0dd}
+.ev-interp{color:var(--interp);background:#f0ebfa}
+.ev-unknown{color:var(--unknown);background:#eceef1}
+article h2{font-family:var(--serif);font-size:25px;font-weight:800;color:var(--navy);
+  margin:2.4em 0 .8em;padding-bottom:.42em;border-bottom:2px solid var(--navy);
+  scroll-margin-top:26px;line-height:1.45}
+article h2:first-of-type{margin-top:.4em}
+article h3{font-size:17.5px;font-weight:700;color:var(--navy);margin:2em 0 .6em;
+  scroll-margin-top:26px;line-height:1.55}
+article h4{font-size:16px;font-weight:700;margin:1.6em 0 .5em}
+article p{margin:.85em 0;text-align:justify}
+article li{margin:.34em 0;text-align:justify}
+article ul,article ol{padding-left:1.45em}
+article strong{color:#131a24}
+article a{color:var(--calc);text-decoration:none;border-bottom:1px dotted var(--calc)}
+article a:hover{border-bottom-style:solid}
+article code{font-family:var(--mono);font-size:.86em;background:#f0ede3;color:#5d4a12;
+  padding:1px 6px;border-radius:5px}
+article pre{background:#101c29;color:#d7e3f0;border-radius:10px;padding:16px 18px;overflow:auto}
+article pre code{background:none;color:inherit;padding:0}
+article hr{border:none;height:1px;margin:2.6em 0;
+  background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+article blockquote{margin:1.4em 0;padding:16px 22px;background:var(--gold-bg);
+  border-left:4px solid var(--gold);border-radius:0 12px 12px 0;color:#3d3520}
+article blockquote p{margin:.5em 0}
+.tw{overflow-x:auto;margin:1.3em 0;border:1px solid var(--line);border-radius:12px}
+article table{border-collapse:collapse;width:100%;font-size:13.8px;line-height:1.6}
+article th{background:var(--navy);color:#fff;font-weight:600;text-align:left;
+  padding:9px 12px;white-space:nowrap;border:none}
+article td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+article tbody tr:nth-child(even) td{background:#faf8f2}
+article tbody tr:hover td{background:#f3efe1}
+article td:first-child{font-weight:600;color:#26313f}
+footer{max-width:1060px;margin:0 auto 56px;padding:0 24px;color:var(--muted);font-size:13px;line-height:1.8}
+footer .f-line{border-top:1px solid var(--line2);padding-top:18px}
+#topbtn{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line2);background:var(--card);color:var(--navy);font-size:17px;
+  cursor:pointer;box-shadow:0 6px 18px rgba(29,37,48,.14);display:none;z-index:50}
+@media (max-width:1020px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;max-height:300px}
+  article{padding:34px 22px 44px}
+  body{font-size:16px}
+}
+@media print{
+  #progress,nav.toc,#topbtn{display:none!important}
+  body{background:#fff}
+  .layout{display:block;max-width:none;margin:0;padding:0}
+  article{border:none;box-shadow:none;border-radius:0;padding:10px 4px}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ev{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div id="progress"></div>
+<header class="cover"><div class="cover-inner">
+<span class="kicker">ZK LABS RESEARCH · 深度观察</span>
+<h1>两个「以太坊机构部门」<span class="h1sub">Ethereum Institutional 与 etherealize 的定位分野</span></h1>
+<p class="lede">一个是非营利的「前门」，一个是营利的产品公司。两者都说自己是机构进入以太坊的入口，但做的事、拿的钱、与以太坊基金会的关系全然不同。</p>
+<div class="cover-meta">
+<div><span class="cm-k">数据截点</span><span class="cm-v">2026-11-28</span></div>
+<div><span class="cm-k">来源</span><span class="cm-v">两家官网、GlobeNewswire 通稿、CoinDesk、The Block、TechTimes、Bankless、SEC 文件等</span></div>
+<div><span class="cm-k">作者</span><span class="cm-v">ZK Labs Research</span></div>
+<div><span class="cm-k">版本</span><span class="cm-v">v2.0（2026-11-28 深挖修订）</span></div>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="kpi-k">ETHEREUM INSTITUTIONAL</div><div class="kpi-v">2026-07-01<span class="kpi-u">上线</span></div><div class="kpi-d">瑞士协会非营利组织，锚定资方为 BitMine、SharpLink、Lubin、Alisie，咨询免费。</div></div>
+<div class="kpi"><div class="kpi-k">ETHEREALIZE</div><div class="kpi-v">4,000 万<span class="kpi-u">美元 Series A</span></div><div class="kpi-d">2025-09-03 完成，Electric Capital 与 Paradigm 领投；特拉华 C-Corp 营利公司。</div></div>
+<div class="kpi blue"><div class="kpi-k">结论</div><div class="kpi-v">互补<span class="kpi-u">大于冲突</span></div><div class="kpi-d">有公开合作表态、无分歧记录；长期张力在「谁代表以太坊对机构说话」。</div></div>
+</div>
+<p class="cover-note">口径说明：事实部分均注来源与日期；组织自述数字标注「组织自述」；未能确认的写 UNKNOWN，不推断。两家组织均有大量财务数字未公开披露，本报告不做反推。</p>
+</div></header>
+<div class="layout">
+<nav class="toc"><div class="toc-t">目录</div>
+<a href="#s1">一、结论先行</a>
+<a href="#s2">二、两家速览</a>
+<a href="#s3">三、Ethereum Institutional 深描</a>
+<a class="lv3" href="#s3-1">3.1 起源与 EF 的关系</a>
+<a class="lv3" href="#s3-2">3.2 资方与治理</a>
+<a class="lv3" href="#s3-3">3.3 产品与产出</a>
+<a href="#s4">四、etherealize 深描</a>
+<a class="lv3" href="#s4-1">4.1 起源与 EF 的关系</a>
+<a class="lv3" href="#s4-2">4.2 融资与治理</a>
+<a class="lv3" href="#s4-3">4.3 产品与定位演变</a>
+<a href="#s5">五、五维对比</a>
+<a href="#s6">六、会不会矛盾：三层判断</a>
+<a href="#s7">七、证伪与监测清单</a>
+<a href="#s8">八、数据缺口与口径说明</a>
+<a href="#app">附录：来源清单</a>
+</nav>
+<article>
+<div class="legend"><span class="legend-t">证据等级</span>
+<span class="ev ev-fact">事实</span><span class="ev ev-calc">计算</span><span class="ev ev-scenario">情景</span><span class="ev ev-interp">解读</span><span class="ev ev-unknown">未知</span>
+</div>
+
+<h2 id="s1">一、结论先行</h2>
+<p>以太坊现在有两个面向机构的组织，名字容易混淆，做的事却不在同一条赛道上。Ethereum Institutional（2026 年 7 月 1 日上线）是一家瑞士协会非营利组织，自称机构进入以太坊生态的「前门」：不卖产品，靠财库公司资方出资，提供免费咨询、研究、参考架构与活动。etherealize（2025 年 1 月 22 日公开启动）是一家特拉华州营利性公司，2025 年 9 月完成 4,000 万美元 Series A，正在把自己从「机构营销与业务拓展部门」收敛为卖机构信贷市场基础设施的产品公司。</p>
+<p>会不会矛盾？<strong>目前的答案是没有矛盾，只有互补，且没有任何公开证据表明两者发生过冲突。</strong> <span class="ev ev-fact">事实</span> 两家之间有公开的合作表态、无分歧记录：Ethereum Institutional 官网 FAQ 点名 etherealize 为密切合作方，etherealize 首席执行官 Raman 在其上线当天公开背书；CoinDesk 2026 年 7 月 9 日的深度报道明确判断两者互补，Ethereum Institutional「更侧重教育、中立性更强」。但这不等于没有张力。两家都自称以太坊的「机构部门」或「前门」，都对着同一批银行和资管说话，而以太坊基金会（EF）自己还保留着一个机构层集群——三方之间没有正式的分工文件，分工靠默契。真正的摩擦点不在今天的业务重叠，而在未来两个问题：第一，谁代表以太坊对机构说话；第二，Ethereum Institutional 的平台一旦开始推荐具体厂商的产品，就从中立平台变成了守门人。</p>
+<p>本报告的判断分三层：事实层有合作、无分歧；定位层互补；张力层有三处长期摩擦点（见第六节）。另：2026 年夏季 EF 分拆出的不止这两家——Ethlabs（6 月 22 日）与 EthSystems（7 月 14 日）同属「多节点」版图，见第二节末。监测清单见第七节。</p>
+
+<h2 id="s2">二、两家速览</h2>
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>Ethereum Institutional</th><th>etherealize</th></tr></thead>
+<tbody>
+<tr><td>上线时间</td><td>2026-07-01（纽约）</td><td>2025-01-22 公开启动（公司成立于 2024 年）</td></tr>
+<tr><td>法律形式</td><td>瑞士协会，非营利组织</td><td>特拉华州 C-Corp，营利性公司</td></tr>
+<tr><td>总部</td><td>纽约；伦敦、香港、新加坡设点</td><td>纽约</td></tr>
+<tr><td>创始人</td><td>David Walsh、Marius Smith、Matthew Dawson（均出自 EF 企业团队）</td><td>Vivek Raman（CEO）、Danny Ryan（总裁，2025-03 加入）、Grant Hummer、Zach Obront</td></tr>
+<tr><td>资金来源</td><td>锚定出资：BitMine、SharpLink、Lubin、Alisie；2026-07-29 生态轮 100+ 支持者（含出时间/专业/传播者，出资人数未知）；金额均未披露</td><td>2024 年 Vitalik＋EF 资助（金额未披露）；2025-09-03 Series A 4,000 万美元，Electric Capital 与 Paradigm 领投</td></tr>
+<tr><td>与 EF 的关系</td><td>EF 内部孵化，创始团队即 EF 企业团队整体分拆；EF 未出资记录，EF 保留自己的机构层集群</td><td>EF 为早期资助方，非母公司；公司自称 EF 的「机构部门」，无 EF 官方证实</td></tr>
+<tr><td>使命自述</td><td>加速机构采用以太坊，让以太坊成为机构金融的基础层</td><td>2025 年：让以太坊成为机构默认的公链；2026 年 11 月官网：建设机构信贷市场基础设施</td></tr>
+<tr><td>做什么</td><td>搭平台：教育、情报、营销、需求发现、活动；研究与参考架构；不卖产品</td><td>建产品：机构信贷基建、结算引擎、零知识隐私、固收代币化；研究；政策游说</td></tr>
+<tr><td>目标客户</td><td>银行、资管、托管、市场基础设施、金融科技、主权机构</td><td>银行、资管、支付网络、对冲基金、ETF 发行方、监管与政策制定者</td></tr>
+<tr><td>收费模式</td><td>不收咨询费，靠资方出资；平台定价未知</td><td>B2B 产品收费（推断）；收入、定价、客户均未公开</td></tr>
+<tr><td>团队规模</td><td>官网具名 10 人（2026-11-28）</td><td>8 人（2025 年初）→ 约 14 人（2025-09）→ 30 人以上（2026 年自述）</td></tr>
+<tr><td>主要风险点</td><td>利益冲突：董事会两席属资方，资方持仓与 ETH 价格挂钩，无公开的利益冲突管理制度</td><td>叙事与交付落差：2026 年初预测（ETH 或涨至 15,000 美元）与市价背离，产品无公开客户与交付量</td></tr>
+</tbody>
+</table></div>
+<p>一个容易混淆的点须先澄清：Ethlabs 不是「第三家组织」，它是 2026 年夏季 EF 分拆的第一家（6 月 22 日上线），由五名前 EF 资深研究员创办的独立非营利研发机构；Ethereum Institutional 是第二家（7 月 1 日），EthSystems 才是第三家（7 月 14 日，前 EF 机构隐私工作组分拆的营利公司，做零知识隐私基建）。Ethlabs 锚定资方现为 BitMine、SharpLink、Lubin、Mihai Alisie 四方（2026 年 10 月 29 日起与 EI 相同），与 etherealize 无隶属关系，但三位 etherealize 联合创始人均列于其社区支持者名单。部分自媒体将几家组织混为一谈，本报告只写前两家，Ethlabs 与 EthSystems 仅在此处标注区分。「多节点」至少是四节点：Ethlabs、EI、EthSystems，再加 2024 年就获 EF 资助的 etherealize。</p>
+
+<h2 id="s3">三、Ethereum Institutional 深描</h2>
+<h3 id="s3-1">3.1 起源与 EF 的关系</h3>
+<p>Ethereum Institutional 于 2026 年 7 月 1 日在纽约公开上线，法律形式为瑞士协会的独立非营利组织。 <span class="ev ev-fact">事实</span> 创始团队就是以太坊基金会原来的企业拓展团队：联合创始人 David Walsh 搭建了 EF 的企业职能，有五年机构拓展经验，此前在安永金融服务；Matthew Dawson 是 EF 首任企业负责人，有七年数字资产与传统金融经验，此前在埃森哲；Marius Smith 有五年时间做大欧洲最早一批受监管加密托管与基础设施公司之一的经历，此前在 Eigen Labs、N26、Google。组织自述「整合了 EF 市场团队一年来的机构合作工作」，以独立组织形式继续做同一件事（GlobeNewswire 通稿，2026-07-01；官网首页 FAQ）。</p>
+<p>与 EF 的关系，官方口径写得很明确，值得完整引用，因为这是判断「谁代表以太坊」的关键证据。官网治理页写道：我们不是以太坊基金会，也不代表以太坊协议发声；基金会管理协议及其资产，我们持有机构关系。官网首页 FAQ 补充：它虽在 EF 内部孵化，但是一家独立的非营利组织。</p>
+<p>但「孵化」不等于「隶属」，三个细节值得注意。第一，EF 在 2026 年 6 月 23 日的改组博客中宣布裁员 54 人（约 20%）、改组为五个集群，其中仍保留了一个「机构层」集群，但该博客全文未提及 Ethereum Institutional——EF 没有把机构职能干净地交出去。运营预算削减约 40% 出自 Vitalik 同日的表态，不在该博客正文内。第二，未找到 EF 向该组织出资的公开记录，资方名单中没有 EF。第三，联合创始人 Dawson 对 CoinDesk（2026-07-09）表示，EF 一贯主张「减法原则」，把职能分给其他组织，独立运作让他们更有自主权、可以更有主见、更有进取心。Lubin 则把这种模式公开表述为「多节点」模型：多个独立管理组织各负责生态某一职能，而非单一中央权威（TechTimes，2026-07-04）。</p>
+<h3 id="s3-2">3.2 资方与治理</h3>
+<p>锚定资方四方：BitMine Immersion Technologies（NYSE: BMNR）、SharpLink（NASDAQ: SBET）、以太坊联合创始人 Joseph Lubin（Consensys 首席执行官）、Mihai Alisie。 <span class="ev ev-fact">事实</span> 2026 年 7 月 29 日首轮生态融资关闭，100 多家支持者参与，由上述四方锚定；总金额未披露（Briefing Issue 01，2026-10-15；WEEX，2026-07-29）。锚定出资金额与出资形式 <span class="ev ev-unknown">未知</span>：公开口径只说锚定出资，未说明是捐赠、多年期资助承诺还是其他形式；鉴于其为瑞士协会非营利法人，不存在股权投资形式。</p>
+<p>资方与 ETH 持仓的关系是理解这家组织绕不开的一节。BitMine 截至 2026 年 11 月 22 日持有 6,085,564 枚 ETH，占 ETH 供应量约 4.98%，其中约 86% 已质押；加密资产加现金及有价证券再加「moonshots」合计 111 亿美元，是全球最大 ETH 财库（BitMine 新闻稿，PR Newswire，2026-11-23；其中现金及有价证券 3.84 亿美元，其余为 216 枚 BTC 与 Beast Industries、Eightco 等「moonshots」）。SharpLink 截至 2026 年 11 月 2 日持有 895,117 枚 ETH，第三季度质押收入 1,310 万美元，同比增长 27%（SharpLink 第三季度财报，GlobeNewswire，2026-11-09）。</p>
+<p>董事会三席：David Walsh（主席）、Tom Lee（BitMine 董事长）、Joseph Chalom（SharpLink 首席执行官，前贝莱德数字资产战略负责人，20 年贝莱德资历，曾参与推出 IBIT、以太坊现货 ETF、BUIDL）。也就是说，董事会三席中有两席是锚定资方的高管。Lubin 与 Alisie 未列入董事会。 <span class="ev ev-interp">解读</span> 这是该组织最受质疑的结构性特征，见下文与第六节。</p>
+<p>注册信息已确认：瑞士协会，注册于楚格州，注册号 CHE-211.169.911，2026 年 8 月 11 日注册——上线约六周后才完成登记（Openfirm 商登公告，2026-08-14）。瑞士协会无法定公开财报义务，锚定出资金额与资金跑道因此无法通过登记渠道查到。</p>
+<h3 id="s3-3">3.3 产品与产出</h3>
+<p>官网现行口径列出五大工作领域：机构教育与合作、机构情报、以太坊与生态营销、行业发现与需求、机构活动。工作方式分四步：机构告知在建项目，团队两个工作日内回复；一起为业务、技术、法律与合规需求做方案蓝图；帮助补齐缺口；引入合适的团队并支持营销与上市。</p>
+<p>产品现状（截至 2026-11-28）：</p>
+<ul>
+<li><strong>研究与出版物——已上线。</strong>官网栏目称每项主张均有来源，以太坊尚不满足某项要求时也会明说。代表作：11 月 5 日《State of the Ledger》（18 页，主网 2026 年 1–10 月日均 217 万笔交易，同比增长 54%；中位费 3.5 美分，一年前为 35 美分；L2 日均 2,330 万笔）；11 月 27 日《Glamsterdam targets Hoodi on 15 December, no mainnet date set》（总结 11 月 26 日 ACDC #192，本报告已全文核对）。</li>
+<li><strong>部署追踪——已上线。</strong>追踪大银行、资管与市场基础设施在以太坊主网及 L2 上的真实部署，截至 2026 年 11 月 28 日官网显示共 115 项。</li>
+<li><strong>机构论坛——已举办。</strong>邀请制闭门系列活动，受邀者免费参加；伦敦站 11 月 12 日（与 BitMine 联合主办），新加坡站 11 月 20 日（新加坡金融科技节期间）。上线前论坛汇集 150 多位高管，代表机构合计 AUM 约 250 万亿美元（$250 trillion，PR Newswire 上线通稿原文；组织自述口径）。</li>
+<li><strong>Ethereum Institutional Platform——等候名单阶段，未上线。</strong>2026 年 11 月 25 日宣布，称未来几周上线，无具体日期。内容包括研究、按司法管辖区分列的监管指引、参考架构与可用代码；用例覆盖链上现金（稳定币、代币化存款）、债券、私人信贷、公开股票；并设结构化票据结算演示，跑在 Sepolia 测试网而非主网。</li>
+<li><strong>月度简报——已上线。</strong>每月一期，首期为 2026 年 10 月 15 日。</li>
+<li><strong>研究产出加速、月刊断档。</strong>11 月集中出三篇：11 月 3 日联合报告《Making Treasury ETH Productive》（与 Kairos Research、Golem Foundation 合著，上市公司持 8.03M ETH、占供应 6.6%）、11 月 5 日《State of the Ledger》、11 月 27 日 Glamsterdam 文章；但月度 Briefing 第二期未按期出现，官网研究栏最新仍为 10 月 15 日的首期。</li>
+</ul>
+<p>新人与部署：David Duong（前 Coinbase Institutional 全球研究负责人）2026 年 10 月 19–20 日任美国负责人；Laurens Schepens（前 UBS 执行董事、UBS Tokenize 亚太数字资产负责人）11 月 2 日前后任亚太负责人。部署追踪截至 11 月 28 日共 115 项，11 月新增 Amundi、BlackRock、德意志银行、Invesco、NRW.BANK 等 5 项。</p>
+<p><strong>商业模式：不向机构收取咨询费。</strong> <span class="ev ev-fact">事实</span> 组织披露不收咨询顾问费，与该组织的合作免费；选择非营利结构正是为了避免偏向某一厂商或产品的商业激励（news.bitcoin.com，2026-07）。收入来源为锚定出资加生态轮支持者出资；是否有会员费、活动赞助或其他收入 <span class="ev ev-unknown">未知</span>；平台是否收费 <span class="ev ev-unknown">未知</span>；资金可持续年限 <span class="ev ev-unknown">未知</span>。</p>
+<p><strong>第三方评价两面。</strong>正面：渣打银行 Geoffrey Kendrick（全球数字资产研究主管）2026 年 7 月 1 日称，Ethereum Institutional 与 Ethlabs 将推动以太坊生态一直缺乏的那种沟通（The Block，2026-07-01）。该篇同时写道渣打 1 月预测 ETH 2026 年底 7,500 美元（已从 12,000 美元下调）；4,000 美元是渣打 5 月 28 日再度下调后的年底目标，不在该篇之内。注：截至 2026 年 11 月 28 日 ETH 约 1,660 美元，4,000 美元的年底目标已基本无可能实现。质疑：TechTimes 2026 年 7 月 4 日的深度报道指出，董事会两席属资方、资方持仓与 ETH 价格直接挂钩、且无公开的利益冲突管理制度；组织未公布如何管理董事会成员财务敞口与倡导立场之间冲突的具体办法，也未指定独立的利益冲突裁定方；对 7 月 18 日 GENIUS 法案规则制定截止日与 7 月 1 日生效的欧盟 MiCA 均未表态。Chalom 对此回应称这是利益一致的反面，不是利益冲突——但这句话原语境是针对 Ethlabs 的资助结构；TechTimes 自己的社论判断是保留意见，认为「利益一致」作为治理论证没有说服力，描述的是动机性倡导，不是中立。Chalom 在同一场直播中也给出了目前唯一针对利益冲突质疑的制度性回应：支持者只有观察员席位，不能指挥研究、修改治理或拦截拨款，拨款经外部管理，董事会席位轮换，Tom Lee 不在 Ethlabs 董事会——但这仍不是成文的利益冲突管理制度。coindoo 2026 年 11 月 27 日的质疑则针对价值捕获：机构搬动的钱不会自动变成对 ETH 的需求，并披露该组织最大资方持有 ETH，阅读其报告时须带着这一背景。</p>
+
+<h2 id="s4">四、etherealize 深描</h2>
+<h3 id="s4-1">4.1 起源与 EF 的关系</h3>
+<p>etherealize 成立于 2024 年，2025 年 1 月 22 日公开启动，总部纽约，法律形式为特拉华州营利性 C-Corp。 <span class="ev ev-fact">事实</span> 联合创始人兼 CEO Vivek Raman 有华尔街与数字资产合计约 15 年履历（其中华尔街交易约 9 年：Morgan Stanley、UBS、Deutsche Bank、Nomura，交易高收益债、distressed credit、杠杆贷款、信用违约互换），后任受监管数字资产投行 BitOoda 董事总经理兼数字资产负责人；2025 年 6 月 4 日在美国众议院金融服务委员会就《CLARITY Act》作证。总裁 Danny Ryan 是前 EF 研究员，主导 The Merge，在 EF 近十年，2025 年 3 月 1 日以联合创始人身份加入。另两位联合创始人为 Grant Hummer（首席战略官，十年以太坊生态资历）与 Zach Obront（首席技术官）。团队从启动时的 8 人增长到 2025 年 9 月约 14 人，2026 年自述 30 人以上。</p>
+<p>与 EF 的关系是资助方关系，不是隶属关系。2024 年 8 月，Vitalik Buterin 个人与 EF 提供启动资助，用于启动运营、与华尔街高管接触、向金融界普及以太坊；金额 <span class="ev ev-unknown">未知</span>，所有公开来源均未披露。Bankless（2025-04-07）明确写道，etherealize 虽未与 EF 正式挂钩，但团队与 EF 关系深厚，且 EF 提供了创始资助。EF 未在任何公开渠道称 etherealize 为其下属机构或官方分支。</p>
+<p>公司自述口径须标注性质：官网与演讲者简介称 etherealize 为以太坊生态的机构营销、产品与业务拓展部门；另有简介称其为唯一一家获 EF 资助、担任其机构部门的公司。 <span class="ev ev-interp">解读</span> 后一句为公司方宣传口径，未见 EF 官方证实；EF 资助计划历史上资助过大量机构与公司，「唯一」之说应审慎引用。</p>
+<h3 id="s4-2">4.2 融资与治理</h3>
+<p>2025 年 9 月 3 日宣布完成 4,000 万美元 Series A，Electric Capital 与 Paradigm 联合领投，结构为股权加代币认股权证（GlobeNewswire 通稿，2025-09-03；CoinDesk、Blockworks 同日报道；Fortune 首发）。估值 <span class="ev ev-unknown">未知</span>，未披露。截至 2026 年 11 月 28 日，未见新一轮公开融资，累计公开融资仍为 4,000 万美元加金额未披露的 2024 年资助。</p>
+<p>一个口径陷阱必须分开写：Vitalik 与 EF 是否出资参与了 4,000 万美元这一轮本身。最可信的结论是没有参与——公司通稿原文用「in addition to a grant」明确把本轮与 2024 年资助切开，CoinDesk 与 Blockworks 同日报道同样把二人定为「早期资助」；DefiLlama 与 CBInsights 数据库将其列为本轮投资方，与通稿措辞冲突。CertiK 项目页没有任何投资人名单，不能作为二人参与本轮的证据。 <span class="ev ev-unknown">未知</span> 唯一无争议的是他们提供了 2024 年启动资助。本报告写「无证据表明二人出资参与 2025 年 Series A」，不写定论。</p>
+<p>治理方面公开信息很少：无董事会构成披露，无股权结构披露。Vitalik 无公开记录显示担任该公司的顾问、董事或雇员职务。</p>
+<h3 id="s4-3">4.3 产品与定位演变</h3>
+<p>etherealize 的定位在两年内发生了一次明显的收敛，这是理解它与 Ethereum Institutional 差异的关键。启动时（2025 年 1 月）的使命是让以太坊成为机构默认的公链，同时保护其可信中立的基础，对外自称以太坊生态的机构营销与产品部门。2025 年 9 月宣布三大产品线：升级市场（抵押贷款、信贷等固收资产代币化）、自动化基础设施（机构结算引擎，24/7 原子券款对付）、嵌入隐私（可定制零知识隐私环境）。到 2026 年 11 月 28 日实测官网，定位已收敛为机构信贷市场基础设施，首页主推面向代理行、登记贷款人、借款人、审计、合规五类角色的共享记录加智能合约自动结算加链上券款对付，设 Request a Demo 入口，首个垂直场景锁定机构信贷。 <span class="ev ev-interp">解读</span> 从「营销加业务拓展部门」转向「卖产品的基础设施公司」，且比早期「教育加研究」的口径更产品化。</p>
+<p>产品现状（截至 2026-11-28）：三大产品线截至 2026 年 7 月仍在积极开发中，无公开部署量、客户数或处理量（一家 AI 生成数据库 Royco 的 7 月快照，同页有创始人名单错误，可信度低，引用时须注明）；截至 2026 年 11 月 28 日，8–11 月未见新产品上线或客户量披露的报道，交付缺口的判断仍未被证伪，但不宜把 7 月快照当作现状断言。机构信贷基础设施为官网当前主推产品，是否已有付费客户 <span class="ev ev-unknown">未知</span>；早期上线的机构数据仪表盘仍在运营（dashboard.etherealize.io，2026-11-28 实测可打开），但官网首页已无入口。研究产出持续：2025 年 6 月 12 日发布 39 页报告《The Bull Case for ETH》，称 ETH 为数字石油，短期看涨目标 8,000 美元、中期 80,000 美元、长期约 706,000 美元，且未就目标给出任何时间暗示（DL News，2025-06-19）；2026 年 4 月 21 日发布《Ethereum and the Era of Productive Money》（2025 年 12 月初版、2026 年 4 月修订），称金与比特币的货币溢价约 31 万亿美元，对应约 250,000 美元/ETH；修订方向是下调，初版为约 740,000 美元，报告自声明「不是预测、无时间表」。另：Vitalik 2026 年 11 月公开转向，主张按存储价值而非手续费燃烧给 ETH 估值，并提出核心完成后「至少部分固化」，直接弱化了 etherealize 早期论点中的手续费燃烧论与通缩论。政策参与有据可查：2025 年 6 月 4 日众议院 CLARITY Act 听证作证；2026 年 4 月 24 日与 SEC 加密工作组会面并提交文件（SEC 会议备忘录）。</p>
+<p><strong>商业模式：B2B 产品收费是合理推断，但无一手证据。</strong>营利性 C-Corp 加 VC 融资加 Demo 入口，属典型 B2B 软件销售模式；但收入、定价、客户名单、资产上链量、处理量全部未公开披露。PitchBook 将其状态标注为 Generating Revenue，该标注为数据库字段，未附收入数字，不可当作经审计的收入证据。2025–2026 年未见该公司宣布任何已落地的银行客户、已上线的生产级产品发布或资产上链规模数字。</p>
+<p><strong>第三方评价两面。</strong>正面：bex.co（2026-04-28）称其为以太坊历史上最具战略意义的非协议投资，认为 Vitalik 加 EF 的公开背书让一家私人商业实体获得了最接近官方背书的企业销售部门地位（注：bex.co 是经营 RPC 与索引服务的厂商博客，非中立媒体）。质疑：EdgeX（2026 年 11 月 15 日）指出，ETH 自 2025 年 8 月历史高点约 4,946 美元已跌约 58%（到 11 月 26 日约 1,690 美元，跌幅约 66%）；以 ETF 资金流衡量，华尔街对 ETH 的兴趣自 2025 年 10 月起呈下降趋势。所谓「目标价不断抬高」是口径混淆：8,000 美元（短期）／80,000 美元（中期）／约 706,000 美元（长期）是 2025 年 6 月同一份报告内的不同期限情景，250,000 美元则是从 740,000 美元下调而来；EdgeX 真正的批评是 Vitalik 11 月的存储价值转向釜底抽薪了 etherealize 的手续费燃烧叙事。Royco（2026 年 7 月快照）指出，产品套件仍在积极开发中，公司早期成就多为接触数百家机构、发表研究、参与政策，而非可量化的产品指标——但该来源为 AI 生成数据库且同页有硬错误，引用须注明。另：Raman 2026 年初预测 ETH 或涨至 15,000 美元，截至 11 月 26 日 ETH 约 1,690 美元，该预测已可证伪（出自 Gate Learn 刊载的客座文章，非公司正式报告）。</p>
+
+<h2 id="s5">五、五维对比</h2>
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>Ethereum Institutional</th><th>etherealize</th><th>差异的实质</th></tr></thead>
+<tbody>
+<tr><td>法律形式</td><td>瑞士协会，非营利</td><td>特拉华 C-Corp，营利</td><td>一家靠出资维持的中立服务机构，一家靠产品收入维持的商业公司</td></tr>
+<tr><td>资金来源</td><td>财库公司锚定出资（BitMine、SharpLink、Lubin、Alisie）；生态轮 100+ 支持者（含出时间/专业/传播者，出资人数未知）；金额均未披露</td><td>VC Series A 4,000 万美元（Electric Capital、Paradigm）＋2024 年 Vitalik 与 EF 资助（金额未披露；无证据表明二人参与本轮）</td><td>资方完全不重叠：前者是 ETH 财库公司与联合创始人，后者是加密 VC 与 EF 资助</td></tr>
+<tr><td>与 EF 的关系</td><td>EF 企业团队整体分拆、EF 内部孵化；EF 保留自己的机构层集群；无 EF 出资记录</td><td>EF 为早期资助方；公司自称 EF 的「机构部门」，无 EF 官方证实</td><td>两者都不是 EF 的正式分支；一个是 EF 团队的外溢，一个是 EF 资金的受助方</td></tr>
+<tr><td>使命与产品</td><td>中立前门：教育、情报、营销、需求发现、活动；研究与参考架构；平台（等候名单）；不卖产品</td><td>产品公司：机构信贷基建、结算引擎、零知识隐私、固收代币化；研究；政策游说</td></tr>
+<tr><td>客户与收费</td><td>机构免费咨询，靠资方出资；平台定价未知</td><td>B2B 产品收费（推断）；收入、定价、客户均未公开</td><td>免费服务换关系 vs 产品收费换收入，商业逻辑相反</td></tr>
+</tbody>
+</table></div>
+<p>五维对比中最值得展开的是第三维：与 EF 的关系。两家都与 EF 有渊源，但渊源的性质不同。Ethereum Institutional 是 EF 企业团队的整体分拆——人是从 EF 出来的，做的事是 EF 过去一年市场团队已经在做的事，EF 把这块职能以「减法原则」交了出去，但自己仍保留了一个机构层集群，分工并不干净。etherealize 是 EF 资金的受助方——钱是 EF 与 Vitalik 在 2024 年给的启动资助，人里只有 Danny Ryan 出自 EF，做的事是 EF 自己没做的产品与营销。换句话说，前者是 EF 的「人」外溢，后者是 EF 的「钱」外溢。两者都不是 EF 的正式分支，EF 也从未在官方渠道称任何一家为其下属机构或官方分支。</p>
+<p>资方不重叠这一点值得单独强调，因为有第三方文章把几家组织笼统归为「同一批核心人物推动」，该说法至少对 etherealize 不适用。Ethereum Institutional 的资方是 BitMine、SharpLink、Lubin、Alisie；etherealize 的资方是 Electric Capital、Paradigm，外加 2024 年的 Vitalik 与 EF 资助。两组资方之间没有交集。倒是 Ethlabs 与 Ethereum Institutional 共享同一批资方（BitMine、SharpLink、Lubin），这是另一条线，不应与 etherealize 混淆。</p>
+
+<h2 id="s6">六、会不会矛盾：三层判断</h2>
+<h3>6.1 事实层：有合作表态、无分歧记录</h3>
+<p>两家之间有公开的合作表态，没有分歧记录。Ethereum Institutional 官网 FAQ 原话：与 Ethlabs、Etherealize 和企业以太坊联盟等组织有密切的工作关系，并与这些组织密切合作，以确立以太坊作为全球经济基础结算层的地位；etherealize 首席执行官 Raman 在其 2026 年 7 月 1 日上线当天公开背书。Odaily 2026 年 7 月的文章将二者并列为 EF「多节点」新阶段的平行组织。 <span class="ev ev-fact">事实</span> 截至 2026 年 11 月 28 日，「冲突」这个命题没有一手证据支撑。CoinDesk 2026 年 7 月 9 日的深度报道给出了当时的主流判断：两者互补而非竞争，Ethereum Institutional 更侧重教育、中立性更强，etherealize 通过商业产品与服务带机构上链。合作表态反而强化了互补的结论。</p>
+<h3>6.2 定位层：互补的证据</h3>
+<p>互补的判断有三条支撑。第一，交付物不重叠：一个搭场子（平台、研究、活动、参考架构），一个卖产品（信贷基建、结算引擎、隐私环境）。第二，客户旅程前后衔接：机构先通过 Ethereum Institutional 的免费教育与联结理解以太坊、找到方向，再通过 etherealize 这类产品商落地具体系统——前者是入口，后者是实施。第三，收费模式不直接竞争：免费咨询与 B2B 产品收费服务的是同一批机构的不同预算，免费服务甚至可能为产品商做市场教育，扩大后者的潜在客户池。</p>
+<blockquote><p>一句话判断：今天的以太坊机构化分工里，Ethereum Institutional 是「前门」，etherealize 是「施工队」。前门不施工，施工队不开门，两者不在同一条赛道上抢生意。</p></blockquote>
+<p>还有一层常被忽略：组织之间无隶属，但支持者网络高度交叠。Ethereum Institutional 2026 年 7 月 29 日生态轮名单含 Ethlabs、EthSystems、etherealize；Ethlabs 社区名单含 etherealize 三位联合创始人、Coinbase 的 Viktor Bunin、Base 的 Jesse Pollak、EF 的 Justin Drake 与 Tim Beiko；etherealize 公开支持 EthSystems 上线。同一批人同时出现在多家组织的支持者名单上——这让互补更可信，也让「谁代表以太坊」更难划清。</p>
+<h3>6.3 张力层：三处长期摩擦点</h3>
+<p>互补是今天的状态，不是结构性的保证。以下三处摩擦点目前都没有爆发，但都值得盯住。</p>
+<p><strong>第一，称谓之争：谁代表以太坊对机构说话。</strong> <span class="ev ev-interp">解读</span> 两家都自称以太坊的机构接口。Ethereum Institutional 说自己是机构前门，治理页写道「我们持有机构关系」；etherealize 说自己是以太坊生态的机构营销、产品与业务拓展部门，甚至称是唯一一家获 EF 资助、担任其机构部门的公司。两家都不是 EF 的正式分支，但都向机构传递「我是那个对口方」的信号。只要机构客户还分不清这两个名字，话语权归属就是悬而未决的。EF 对此保持沉默：它既没有确认任何一家的地位，也没有澄清分工。</p>
+<p><strong>第二，平台守门人风险。</strong> <span class="ev ev-scenario">情景</span> Ethereum Institutional 的平台一旦正式上线并开始推荐具体厂商的产品、协议或解决方案，就从中立平台变成了守门人。那时它与 etherealize 这类产品商的关系就从互补变成利益相关：被推荐者受益，未被推荐者受损。而平台的推荐标准、以及董事会两席属资方这一结构，都会成为被质疑的焦点。平台目前仍在等候名单阶段，未公布推荐机制，这是未来最值得观察的一步。</p>
+<p><strong>第三，EF 的多节点实验本身未定型。</strong> <span class="ev ev-interp">解读</span> EF 在 2026 年 6 月改组时把机构职能拆成多块：自己保留的机构层集群、孵化出去的 Ethereum Institutional、2024 年就资助过的 etherealize，再加上同期成立的研发非营利 Ethlabs 与隐私公司 EthSystems。Lubin 称之为多节点模型，但没有任何公开文件说明五个节点之间如何分工、谁对谁负责、出现重叠时谁让路。分工靠默契维持，默契在顺境里够用，在资源紧张或出现公开分歧时未必够用。</p>
+<p>还有一处次要张力：免费与收费的边界。Ethereum Institutional 的免费教育与业务拓展可能挤压 etherealize 的付费服务空间，尤其是在教育与研究这类两者都做的事上。反过来，etherealize 的产品收入模式与 Ethereum Institutional 的中立主张没有直接冲突，因为后者不卖产品。这一处目前影响有限，排在三处主摩擦点之后。</p>
+
+<h2 id="s7">七、证伪与监测清单</h2>
+<p>本报告的结论是有条件的。以下任一事件出现，都应重新评估「互补大于冲突」的判断：</p>
+<ul>
+<li><strong>Ethereum Institutional 平台正式上线并开始推荐具体厂商产品。</strong>推荐名单里有没有 etherealize、有没有其竞争对手、推荐标准是否公开，是守门人风险是否落地的直接证据。</li>
+<li><strong>Ethereum Institutional 平台定价公布。</strong>平台若收费，将与 etherealize 的 B2B 产品收费直接同台；免费与收费的边界是下一处值得观察的摩擦点。</li>
+<li><strong>etherealize 公布付费客户或上链资产量。</strong>产品交付一旦可量化，判断其商业模式是否成立就有了依据；若长期仍无客户数字，「叙事与交付落差」的质疑会加重。</li>
+<li><strong>EF 对两者关系正式表态。</strong>EF 若在官方博客或公告中确认某一家的地位、或澄清分工，话语权归属的悬案就有了答案。</li>
+<li><strong>双方出现公开合作或公开分歧。</strong>联合活动、联合声明意味着分工进入制度化；公开争论则意味着张力已经表面化。</li>
+<li><strong>Ethereum Institutional 公布利益冲突管理制度。</strong>若出台并指定独立裁定方，其结构性软肋缓解；若继续沉默，TechTimes 的质疑会一直有效。</li>
+<li><strong>新一轮融资或资方变化。</strong>etherealize 若完成新一轮融资，说明 VC 对其产品化路线仍有信心；Ethereum Institutional 若披露锚定出资金额与可持续年限，其免费模式的可信度会上升。</li>
+</ul>
+<p>时间节点：Ethereum Institutional 平台称未来几周上线（2026 年 11 月 25 日宣布，无具体日期）；etherealize 的机构信贷产品尚无公开的上线时间表；EF 下一次组织架构公开表态未定。建议在平台上线时复查一次本报告的结论。</p>
+
+<h2 id="s8">八、数据缺口与口径说明</h2>
+<p>本报告以下事实未能确认，写明以免误读：</p>
+<ul>
+<li>Ethereum Institutional 锚定出资金额与出资形式；生态轮总金额；Lubin 与 Alisie 各自的出资金额；EF 是否向其提供资金；双方之间有无正式协议。 <span class="ev ev-unknown">未知</span></li>
+<li>平台上线具体日期与是否收费；组织有无会员费、活动赞助等其他收入；资金可持续年限；全职员工总数（官网具名 10 人，总数未公开）。 <span class="ev ev-unknown">未知</span></li>
+<li>该组织是否会代表生态向监管机构（如美国证券交易委员会、欧盟）提交意见；截至 2026-11-28 未见其就 GENIUS 法案、MiCA 或 SEC 的 ETF 规则审查发表立场的公开记录。 <span class="ev ev-unknown">未知</span></li>
+<li>利益冲突管理制度的具体内容（TechTimes 2026-07-04 指出未公布；截至 2026-11-28 未见更新）。 <span class="ev ev-unknown">未知</span></li>
+<li>etherealize 2024 年 Vitalik 与 EF 资助的金额；Vitalik 与 EF 是否出资参与 2025 年 9 月的 4,000 万美元 Series A（最可信结论为没有参与，但 DefiLlama/CBInsights 数据库口径冲突，写「无证据表明参与」不写定论）；Series A 估值。 <span class="ev ev-unknown">未知</span></li>
+<li>etherealize 的收入、定价、客户名单、资产上链量、处理量；非营利分支是否设立。（仪表盘已确认仍在运营，见第四节。） <span class="ev ev-unknown">未知</span></li>
+<li>两家组织之间有公开合作表态（EI 官网 FAQ 点名 etherealize 为密切合作方；Raman 上线日公开背书），无分歧记录；「互补还是竞争」的判断有双方表态佐证，见第六节。 <span class="ev ev-unknown">未知</span></li>
+</ul>
+<p>口径说明：本报告引用的组织自述数字（如 Ethereum Institutional 上线时称已建立 500 多家机构关系、论坛汇集 150 多位高管）均为单一来源的组织口径，引用时已标注；BitMine 与 SharpLink 的持仓数字以其上市公司公告为准，截点见正文；etherealize 的 X 账号内容因 X 全站 403 未能直读，本报告未引用其帖子原文，相关事实以官网、通稿与可信媒体为准。</p>
+
+<hr>
+<h2 id="app">附录：来源清单</h2>
+<p><strong>v2 修订说明（2026-11-28）：</strong>本版为深挖修订版。三处硬更正：①两家之间有公开合作表态（EI 官网 FAQ 点名 etherealize 为密切合作方），v1「无任何互动记录」不成立；②Ethlabs 不是第三家组织，EthSystems（7 月 14 日）才是，版图按「至少四节点」重绘；③渣打 4,000 美元目标价不在 The Block 7 月 1 日当篇之内，该篇写的是 1 月预测 7,500 美元。另补：Series A 参与方结论、仪表盘现状、EI 瑞士注册信息、11 月新进展、六项第三方评价逐项核查。数据截点仍为 2026-11-28。</p>
+<p><strong>Ethereum Institutional 一侧</strong></p>
+<ul>
+<li>官网：ethereuminstitutional.org（首页、治理页、人员页，2026-11-28 读取）</li>
+<li>上线通稿：GlobeNewswire，2026-07-01</li>
+<li>CoinDesk：2026-07-01 上线报道；2026-07-09 深度报道</li>
+<li>The Block：2026-07-01（渣打 Kendrick 评价）</li>
+<li>TechTimes：2026-07-04（利益冲突质疑）</li>
+<li>news.bitcoin.com：2026-07（不收咨询费）</li>
+<li>EF 官方博客《The EF's new structure》：2026-06-23</li>
+<li>Briefing Issue 01：2026-10-15；《State of the Ledger》：2026-11-05；Glamsterdam 文章：2026-11-27</li>
+<li>平台宣布：Crypto Briefing，2026-11-25；coindoo，2026-11-27</li>
+<li>BitMine 持仓新闻稿：PR Newswire，2026-11-23；SharpLink 第三季度财报：GlobeNewswire，2026-11-09</li>
+<li>生态轮报道：WEEX，2026-07-29</li>
+<li>瑞士商登（Openfirm，2026-08-14，CHE-211.169.911）</li>
+</ul>
+<p><strong>EthSystems 与多节点版图</strong></p>
+<ul>
+<li>Decrypt，2026-07-14（第三家 spinout，前 EF 机构隐私工作组）</li>
+<li>The Block，2026-07-14</li>
+<li>TechTimes，2026-07-15</li>
+<li>Ethlabs 官宣：GlobeNewswire，2026-06-22；融资更新：ChainCatcher，2026-10-29</li>
+</ul>
+<p><strong>etherealize 一侧</strong></p>
+<ul>
+<li>官网：etherealize.io、etherealize.com/about（2026-11-28 实测）</li>
+<li>公司通稿：GlobeNewswire，2025-09-03（4,000 万美元融资）</li>
+<li>CoinDesk、Blockworks、Fortune：2025-09-03（Series A 报道）</li>
+<li>Bankless：2025-04-07（深度报道）</li>
+<li>《The Bull Case for ETH》：ethdigitaloil.com，2025-06-12；DL News，2025-06-19</li>
+<li>SEC 会议备忘录：2026-04-24（与 SEC 加密工作组会面）</li>
+<li>Royco、SetterVC、PitchBook 公司页</li>
+<li>Odaily：2026 年 7 月（两家并列为多节点组织）</li>
+<li>EdgeX：2026 年 11 月（目标价与价格背离）</li>
+</ul>
+<p>本报告数据截点 2026-11-28。两家组织均处快速变化期，平台上线、产品发布、融资进展可能改变本报告的部分判断，复查时以最新一手来源为准。</p>
+</article>
+</div>
+<footer><div class="f-line">ZK Labs Research · 始于零点，归于真知<br>
+数据截点 2026-11-28 · 来源 两家官网、GlobeNewswire 通稿、CoinDesk、The Block、TechTimes、Bankless、SEC 文件等 · 版本 v2.0（2026-11-28 深挖修订）</div></footer>
+<button id="topbtn" title="回顶部">↑</button>
+<script>
+(function(){
+var bar=document.getElementById('progress'),btn=document.getElementById('topbtn');
+function onScroll(){var h=document.documentElement;
+var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+bar.style.width=(p*100)+'%';
+btn.style.display=h.scrollTop>600?'block':'none';}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+var heads=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+function onHead(){var y=window.scrollY+80,cur=heads[0];
+heads.forEach(function(h){if(h.offsetTop<=y)cur=h;});
+links.forEach(function(a){a.classList.toggle('active',document.querySelector(a.getAttribute('href'))===cur);});}
+window.addEventListener('scroll',onHead,{passive:true});onHead();
+})();
+</script>
