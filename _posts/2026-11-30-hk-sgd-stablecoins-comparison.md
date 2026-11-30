@@ -12,12 +12,14 @@ data_cutoff: 2026-11-30
 ---
 
 <style>
-.main-content article table{font-size:14px;line-height:1.65}
+.main-content article table{font-size:14px;line-height:1.65;display:block;max-width:1100px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .main-content article th{background:#14324e;color:#fff}
 .main-content article td,.main-content article th{padding:8px 10px}
+.main-content article td:first-child,.main-content article th:first-child{min-width:130px}
 .main-content article blockquote{color:#46505e;border-left:3px solid #b8862b}
 .main-content article h1,.main-content article h2,.main-content article h3{color:#14324e}
 .main-content article h2{border-bottom:2px solid #b8862b;padding-bottom:6px}
+@media (max-width:640px){.main-content article table{font-size:13px}.main-content article td,.main-content article th{padding:6px 8px}}
 </style>
 
 
@@ -237,13 +239,37 @@ data_cutoff: 2026-11-30
 
 ## 六、核心商业模式框架：三种发行路径，各自需要证明什么
 
-下表把发行人提升为前文分析框架。它归纳公开产品结构，不是监管机构划分，也不是已验证的收入模型；价值捕获栏均为可证伪的商业假说。
+以下按三条发行路径分述。它归纳公开产品结构，不是监管机构划分，也不是已验证的收入模型；其中价值假说均为可证伪的商业假说。
 
-| 发行路径 | 核心资源与当前产品路径 | 价值假说（未验证） | 现有证据边界 | 成立所需的后续证据 |
-|---|---|---|---|---|
-| **银行生态型：RedCoin** | HSBC银行客户、PayMe及HSBC HK App入口、银行账户和自有DLT；已宣布PayMe付款并上线代币化港元基金认购入口。 | 银行客户关系、支付入口与财富产品之间可能形成协同，降低分发摩擦或支持资金管理。 | PayMe与HSBC App钱包彼此独立、不能互转；基金认购时RCHKD先兑换为港元。超过10万用户是HSBC披露但未定义的用户数，不是付款人数；未披露支付额、复购和收入。[6] [13] [26] | 按活跃付款人和商户披露支付笔数/金额、基金认购/赎回、兑换与结算时间、留存；并单列发行实体储备收益、分成、成本及集团协同归因。 |
-| **持牌分销网络型：HKDAP** | Anchorpoint持FRS01[19]；Beta阶段以授权分销商接入企业、机构及专业投资者，并探索外部钱包和商户流程。 | 发行许可、机构分销和外部应用接入可能支撑机构结算网络。 | Beta与分销名单证明可接入安排，不等于客户活跃或网络效应；合作方公布的单笔用例没有金额和独立凭证；页面“Transaction vol.”未定义。11-25底稿动态值本次未复现。[10] [24] [28] [55] | 独立客户/交易对手、连续重复结算、金额与币种、实际分销商活跃度、赎回质量及可归属净服务/发行收入。 |
-| **支付基础设施型：XSGD** | 多链发行、SGD出入金、兑换、QR/平台和企业收款连接；2026-09-30报告覆盖11条发行链。 | 支付/FX/API及跨境连接服务可能比单纯发行余额更能捕获价值。 | OKX Pay公告称消费者用USDC/USDT、商户收SGD；XSGD作为中间转换桥主要来自媒体报道，不是逐笔独立验证。多链供应、覆盖商户和链上GTV都不是XSGD终端支付或收入。[7] [14] [15] [33] | 按结算币种披露重复付款、商户收款与XSGD实际周转；公开兑换价差/手续费分成、赎回成本、API收入及多主体成本。 |
+#### 银行生态型：RedCoin
+
+**核心资源与当前产品路径：**HSBC银行客户、PayMe及HSBC HK App入口、银行账户和自有DLT；已宣布PayMe付款并上线代币化港元基金认购入口。
+
+**价值假说（未验证）：**银行客户关系、支付入口与财富产品之间可能形成协同，降低分发摩擦或支持资金管理。
+
+**现有证据边界：**PayMe与HSBC App钱包彼此独立、不能互转；基金认购时RCHKD先兑换为港元。超过10万用户是HSBC披露但未定义的用户数，不是付款人数；未披露支付额、复购和收入。[6] [13] [26]
+
+**成立所需的后续证据：**按活跃付款人和商户披露支付笔数/金额、基金认购/赎回、兑换与结算时间、留存；并单列发行实体储备收益、分成、成本及集团协同归因。
+
+#### 持牌分销网络型：HKDAP
+
+**核心资源与当前产品路径：**Anchorpoint持FRS01[19]；Beta阶段以授权分销商接入企业、机构及专业投资者，并探索外部钱包和商户流程。
+
+**价值假说（未验证）：**发行许可、机构分销和外部应用接入可能支撑机构结算网络。
+
+**现有证据边界：**Beta与分销名单证明可接入安排，不等于客户活跃或网络效应；合作方公布的单笔用例没有金额和独立凭证；页面“Transaction vol.”未定义。11-25底稿动态值本次未复现。[10] [24] [28] [55]
+
+**成立所需的后续证据：**独立客户/交易对手、连续重复结算、金额与币种、实际分销商活跃度、赎回质量及可归属净服务/发行收入。
+
+#### 支付基础设施型：XSGD
+
+**核心资源与当前产品路径：**多链发行、SGD出入金、兑换、QR/平台和企业收款连接；2026-09-30报告覆盖11条发行链。
+
+**价值假说（未验证）：**支付/FX/API及跨境连接服务可能比单纯发行余额更能捕获价值。
+
+**现有证据边界：**OKX Pay公告称消费者用USDC/USDT、商户收SGD；XSGD作为中间转换桥主要来自媒体报道，不是逐笔独立验证。多链供应、覆盖商户和链上GTV都不是XSGD终端支付或收入。[7] [14] [15] [33]
+
+**成立所需的后续证据：**按结算币种披露重复付款、商户收款与XSGD实际周转；公开兑换价差/手续费分成、赎回成本、API收入及多主体成本。
 
 三种模式未来可以有不同成功标准：RedCoin未必需要成为公链主流资产才有银行生态价值；HKDAP需要证明分销网络产生重复的独立机构需求；XSGD需要证明基础设施接入转化为真实本币结算需求和可归属服务收入。以上都是研判，不是发行人已披露的真实收入结构。
 
