@@ -14,14 +14,17 @@ flagship_summary: "港元与新元稳定币的监管落地、真实采用与市�
 ---
 
 <style>
-.main-content article table{font-size:14px;line-height:1.65;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.main-content article th{background:#14324e;color:#fff}
-.main-content article td,.main-content article th{padding:8px 10px}
-.main-content article td:first-child,.main-content article th:first-child{min-width:130px}
-.main-content article blockquote{color:#46505e;border-left:3px solid #b8862b}
-.main-content article h1,.main-content article h2,.main-content article h3{color:#14324e}
-.main-content article h2{border-bottom:2px solid #b8862b;padding-bottom:6px}
-@media (max-width:640px){.main-content article table{font-size:13px}.main-content article td,.main-content article th{padding:6px 8px}}
+.main-content table{font-size:14px;line-height:1.65;display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.main-content table th{background:#14324e;color:#fff}
+.main-content table td,.main-content table th{padding:8px 10px}
+.main-content table td:first-child,.main-content table th:first-child{min-width:130px}
+.main-content blockquote{border-left:3px solid #b8862b}
+.main-content h2{border-bottom:2px solid #b8862b;padding-bottom:6px}
+@media (prefers-color-scheme: light){
+.main-content blockquote{color:#46505e}
+.main-content h1,.main-content h2,.main-content h3{color:#14324e}
+}
+@media (max-width:640px){.main-content table{font-size:13px}.main-content table td,.main-content table th{padding:6px 8px}}
 </style>
 
 
