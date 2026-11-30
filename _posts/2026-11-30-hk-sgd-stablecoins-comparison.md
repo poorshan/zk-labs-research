@@ -9,6 +9,8 @@ permalink: /observations/2026/11/30/hk-sgd-stablecoins-comparison.html
 version: "v4.0"
 tags: [稳定币, 香港, 新加坡, HKMA, MAS, 市场观察]
 data_cutoff: 2026-11-30
+flagship: true
+flagship_summary: "港元与新元稳定币的监管落地、真实采用与市场前景比较。80 个来源单元逐项审计，数据截止 2026-11-30。"
 ---
 
 <style>
