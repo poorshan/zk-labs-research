@@ -4,7 +4,7 @@ title: "三种爱好"
 description: "一个人只要养出三种爱好，人生会换一副底色。运动管身体，表达管连接，沉浸管心智。"
 date: 2026-12-05 14:10:00 +0800
 categories: musings
-author: foggie
+author: foggie 改编
 permalink: /musings/2026/12/05/three-hobbies.html
 tags: [运动, 表达, 沉浸, 爱好, 杂谈]
 ---
