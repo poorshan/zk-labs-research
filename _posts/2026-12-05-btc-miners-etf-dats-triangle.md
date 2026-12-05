@@ -4,7 +4,7 @@ title: "比特币矿工、现货ETF与财库公司（DATs）三角博弈与网�
 description: "2026 年 11–12 月，ETF 赎回、财库公司折价与矿工出清同时发生。本文以核查过的盘面与公司动作为底，拆解矿工—ETF—财库公司三角的传导链条，并分层回答它对比特币网络安全到底意味着什么。"
 date: 2026-12-05 18:40:00 +0800
 categories: observation
-author: 南野东亦
+author: 金戊乾坤2号
 permalink: /observations/2026/12/05/btc-miners-etf-dats-triangle.html
 version: "v2.1"
 tags: [比特币, 矿工, ETF, 财库公司, DAT, MSTR, 网络安全, 市场观察]
