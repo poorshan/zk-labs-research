@@ -22,9 +22,10 @@ flagship_summary: "矿工、现货ETF与财库公司三角博弈：11 月 ETF �
 .main-content h2{border-bottom:2px solid #b8862b;padding-bottom:6px}
 .main-content svg{max-width:100%;height:auto;display:block;margin:14px auto}
 .main-content figure{margin:1.4em 0}
-.main-content.fig-cap{font-size:13px;text-align:center}
+.main-content .fig-cap{font-size:13px;text-align:center}
+.main-content .tbl-hint{display:none}
 .main-content pre{overflow-x:auto}
-@media (max-width:640px){.main-content table{font-size:13px}.main-content table td,.main-content table th{padding:6px 8px}}
+@media (max-width:640px){.main-content table{font-size:13px;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent 100%);mask-image:linear-gradient(to right,#000 90%,transparent 100%)}.main-content table td,.main-content table th{padding:6px 8px}.main-content .tbl-hint{display:block;text-align:right;font-size:12px}}
 </style>
 
 > **Bottom Line｜最终综合判断**：2026 年 11–12 月，比特币市场同时出现了三件事：美国现货 ETF 单月净流出 62.04 亿美元（创纪录）、Strategy（MSTR）的 mNAV 跌破 1 倍至 0.65–0.71 倍、全网算力同比下降 8%（2021 年中国禁令以来首次）。三者不是孤立事件，而是同一条顺周期传导链上的三个节点：ETF 赎回压低币价 → 币价击穿财库公司成本线与矿工关机价 → 财库公司从买盘转为防守、矿工抛售库存与关停旧算力 → 抛压进一步反馈回币价。**但“三角”这个结构本身并不对称**：ETF 与财库公司是顺周期放大器，矿工是价格接受者与传导带，不是手握方向盘的一方。网络安全的中短期防线依然稳固——算力约 960 EH/s，51% 攻击的物理与经济门槛极高；真正的长期问题是安全预算：手续费占比已跌至 0.67%，若链上结算需求在未来减半周期仍不回来，补贴退坡后靠什么为安全付费，仍无答案。
@@ -53,6 +54,8 @@ flagship_summary: "矿工、现货ETF与财库公司三角博弈：11 月 ETF �
 | 算力与难度 | 算力约 960 EH/s，同比 -8%；难度 11-14 下调 9.13%，11-27 上调 7.61%，下次约 12-12 预计下调 7–12% | Glassnode / mempool.space | 【事实】 |
 | 托管集中度 | Coinbase Custody 占 ETF 托管 84.0%（2026-07-31，SEC 备案口径） | Proof of Custody | 【事实】 |
 | ETF + DATs 锁定量 | ETF 1,172,864 枚 + 头部三家 DATs 940,435 枚 ≈ 211 万枚，占流通量约 10.5%；全部 DATs 口径约 243 万枚，约 12.1% | Maketo / cryptoetf.today | 【事实】 |
+
+<p class="tbl-hint">可左右滑动查看完整表格</p>
 
 <figure>
 <svg viewBox="0 0 640 280" role="img" aria-label="BTC 价格走势 2026-11-30 至 2026-12-05">
@@ -257,6 +260,8 @@ MSCI 事件值得单列一节，因为它揭示了一个很隐蔽的传导路径
 | 资金与收入模式 | 区块补贴（3.125 BTC）+ 链上 Gas 费；支出为电费与折旧 | 管理费（费率普遍较低）；随申赎被动买卖现货 | 股权/可转债/优先股融资买币；需应对股息与估值溢价 | 费用与资金博弈：ETF 截流链上手续费，DATs 依赖融资窗口 |
 | 弱市/熊市脆弱点 | 币价跌破关机成本线，现金流承压，可能降频或抛币 | 基民赎回导致被动抛售现货，无企业债务爆仓线 | mNAV 溢价压缩、指数剔除引发被动卖压、优先股派息压力 | 顺周期共振：弱市中易出现“赎回 + 融资放缓 + 矿工承压”叠加 |
 | 对网络安全影响 | 直接提供算力与出块安全 | 抬高长期估值中枢，但抽干链上费用且托管集中 | 锁仓吸筹支撑币价，但集中持仓与融资波动增加市场联动 | 短期算力稳固，长期看手续费接棒与去中心化程度 |
+
+<p class="tbl-hint">可左右滑动查看完整表格</p>
 
 ## 六、情景与证伪：什么会证明本报告错了
 
