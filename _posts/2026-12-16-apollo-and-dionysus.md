@@ -4,7 +4,7 @@ title: "酒神与日神：尼采留给现代人的两种活法"
 description: "生命本身太痛了，所以人需要艺术。尼采说，希腊人靠日神与酒神两种精神活了下来——一种给生命形式，一种给生命火焰。"
 date: 2026-12-16 15:00:00 +0800
 categories: musings
-author: foggie 改编
+author: foggie
 permalink: /musings/2026/12/16/apollo-and-dionysus.html
 tags: [尼采, 哲学, 悲剧的诞生, 人生, 杂谈]
 ---
