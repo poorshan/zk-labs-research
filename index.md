@@ -7,6 +7,7 @@ title: ZK-Labs Research
   <div class="zk-stat"><span class="zk-stat-n" data-n="{{ site.posts | size }}">0</span><span class="zk-stat-l">深度报告</span></div>
   <div class="zk-stat"><span class="zk-stat-n" data-n="{{ site.posts | where: 'flagship', true | size }}">0</span><span class="zk-stat-l">旗舰研究</span></div>
   <div class="zk-stat"><span class="zk-stat-n" data-n="{{ site.categories.observation | size }}">0</span><span class="zk-stat-l">市场观察</span></div>
+  <div class="zk-stat"><span class="zk-stat-n" data-n="2">0</span><span class="zk-stat-l">经典文献</span></div>
   <div class="zk-stat"><span class="zk-stat-n" data-n="5" data-suffix="级">0</span><span class="zk-stat-l">证据标签体系</span></div>
   <div class="zk-stat"><span class="zk-stat-t">持续更新</span></div>
 </section>
@@ -68,6 +69,33 @@ title: ZK-Labs Research
 
 ---
 
+
+## 📜 经典文献
+
+<p style="color: #606060; max-width: 640px;">
+改变行业的原始文献，中英文逐段对照：不做解读，只给原典。
+</p>
+
+<div class="zk-flag-grid">
+<a class="zk-flag-card" href="{{ '/bitcoin-whitepaper.html' | relative_url }}">
+  <span class="zk-flag-date">2008-10-31</span>
+  <h3>比特币白皮书 · 中英文对照</h3>
+  <p>47 段逐段对照、7 幅原版插图、58 条术语表。</p>
+  <span class="zk-flag-go">在线阅读 →</span>
+</a>
+<a class="zk-flag-card" href="{{ '/whitepaper.html' | relative_url }}">
+  <span class="zk-flag-date">2013-11-27 · 2014 修订</span>
+  <h3>以太坊白皮书 · 中英文对照</h3>
+  <p>178 段逐段对照、6 幅原版插图、125 条术语表。</p>
+  <span class="zk-flag-go">在线阅读 →</span>
+</a>
+</div>
+<div style="text-align: center; margin-top: 1.6rem;">
+  <a class="zk-more-btn" href="{{ '/classics.html' | relative_url }}">查看全部经典文献 →</a>
+</div>
+
+---
+
 ## 全部报告
 
 {% for post in site.posts %}
@@ -80,6 +108,8 @@ title: ZK-Labs Research
   <a href="{{ '/observations.html' | relative_url }}">市场观察</a>
   <span class="zk-nav-sep">·</span>
   <a href="{{ '/musings.html' | relative_url }}">杂谈</a>
+  <span class="zk-nav-sep">·</span>
+  <a href="{{ '/classics.html' | relative_url }}">经典文献</a>
   <span class="zk-nav-sep">·</span>
   <a href="{{ '/about.html' | relative_url }}">关于我们</a>
   <span class="zk-nav-sep">·</span>
