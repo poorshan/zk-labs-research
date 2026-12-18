@@ -26,6 +26,12 @@ description: 完整的机构级投研框架 — 每一篇都可回溯验证。
 ## 📜 经典文献
 
 <div class="zk-flag-grid">
+<a class="zk-flag-card" href="{{ '/bitcoin-whitepaper.html' | relative_url }}">
+  <span class="zk-flag-date">2008-10-31</span>
+  <h3>比特币白皮书 · 中英文对照</h3>
+  <p>47 段逐段对照、7 幅原版插图、58 条术语表。底本为 bitcoin.org 原版 PDF，可在线阅读或下载。</p>
+  <span class="zk-flag-go">在线阅读 →</span>
+</a>
 <a class="zk-flag-card" href="{{ '/whitepaper.html' | relative_url }}">
   <span class="zk-flag-date">2013-11-27 · 2014 修订</span>
   <h3>以太坊白皮书 · 中英文对照</h3>
