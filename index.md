@@ -50,6 +50,25 @@ title: ZK-Labs Research
 
 ---
 
+## 🌀 凸性观察
+
+<p style="color: #606060; max-width: 640px;">
+波动率与尾部专栏：期权、凸性与极端行情下的生存纪律。标的给期望，策略决定你能不能活到兑现那天——这里只谈后半句。
+</p>
+
+{% if site.categories.convexity %}
+{% for post in site.categories.convexity limit:3 %}
+- **{{ post.date | date: "%Y-%m-%d" }}** — [{{ post.title }}]({{ post.url | relative_url }})
+  {% if post.description %}*{{ post.description }}*{% endif %}
+{% endfor %}
+{% endif %}
+
+<div style="text-align: center; margin-top: 1.6rem;">
+  <a class="zk-more-btn" href="{{ '/convexity.html' | relative_url }}">查看全部凸性观察 →</a>
+</div>
+
+---
+
 ## 💬 杂谈
 
 <p style="color: #606060; max-width: 640px;">
@@ -99,13 +118,15 @@ title: ZK-Labs Research
 ## 全部报告
 
 {% for post in site.posts %}
-{% unless post.categories contains 'observation' or post.categories contains 'musings' %}
+{% unless post.categories contains 'observation' or post.categories contains 'musings' or post.categories contains 'convexity' %}
 - **{{ post.date | date: "%Y-%m-%d" }}** — [{{ post.title }}]({{ post.url | relative_url }})
 {% endunless %}
 {% endfor %}
 
 <div class="zk-page-nav">
   <a href="{{ '/observations.html' | relative_url }}">市场观察</a>
+  <span class="zk-nav-sep">·</span>
+  <a href="{{ '/convexity.html' | relative_url }}">凸性观察</a>
   <span class="zk-nav-sep">·</span>
   <a href="{{ '/musings.html' | relative_url }}">杂谈</a>
   <span class="zk-nav-sep">·</span>
